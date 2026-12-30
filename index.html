@@ -1,0 +1,1991 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#f4f9ff">
+<title>GPU MINING — PRO Telegram Mini App</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+/* ==========================================================================
+   1. АСОСИ ДИЗАЙН ВА ШРИФТҲОИ IPHONE (SF PRO)
+   ========================================================================== */
+:root {
+  --bg-top: #ffffff;
+  --bg-bottom: #edf6ff;
+  --primary: #1765c5;
+  --primary-light: #4aabff;
+  --accent-neon: #20a7e8;
+  --success: #1b8f5c;
+  --success-bg: #e3f4eb;
+  --danger: #d63a3a;
+  --danger-bg: #ffeaea;
+  --warn: #b58100;
+  --warn-bg: #fff4d6;
+  --text-main: #0f294a;
+  --text-muted: #7086a3;
+  --card-bg: rgba(255, 255, 255, 0.92);
+  --border-soft: #dceaff;
+  --shadow-lg: 0 15px 45px rgba(65, 132, 209, 0.14);
+  --shadow-md: 0 8px 25px rgba(65, 132, 209, 0.10);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  min-height: 100vh;
+  color: var(--text-main);
+  font-weight: 600;
+  background:
+    radial-gradient(ellipse at 12% 10%, #d4e9ff 0%, transparent 45%),
+    radial-gradient(ellipse at 92% 72%, #d8e8ff 0%, transparent 45%),
+    linear-gradient(145deg, var(--bg-top), var(--bg-bottom));
+  overflow-x: hidden;
+  padding-bottom: 96px;
+}
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 20px 16px 24px;
+}
+
+/* ==========================================================================
+   2. HEADER ВА STATUS
+   ========================================================================== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: -0.4px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.logo span {
+  color: #60aef8;
+}
+
+.status-pill {
+  background: var(--success-bg);
+  color: var(--success);
+  border-radius: 30px;
+  padding: 7px 13px;
+  font-size: 12px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 12px rgba(32, 163, 106, 0.12);
+}
+
+.status-pill .dot {
+  width: 8px;
+  height: 8px;
+  background: #22c985;
+  border-radius: 50%;
+  animation: pulseDot 1.6s infinite;
+}
+
+.status-pill.overheat {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.status-pill.overheat .dot {
+  background: var(--danger);
+}
+
+.status-pill.cooling {
+  background: #e0f2fe;
+  color: #0284c7;
+}
+
+.status-pill.cooling .dot {
+  background: #0ea5e9;
+}
+
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.65; }
+}
+
+/* ==========================================================================
+   3. САҲИФАҲО (TABS)
+   ========================================================================== */
+.page {
+  display: none;
+  animation: fadeInUp 0.25s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.welcome {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.welcome h2 {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  margin-bottom: 5px;
+}
+
+.welcome p {
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   4. КАРТОЧКАИ АСОСИИ МАЙНИНГ
+   ========================================================================== */
+.mining-card,
+.glass-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--card-bg);
+  border: 1px solid var(--border-soft);
+  border-radius: 28px;
+  padding: 24px 18px;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+  margin-bottom: 16px;
+}
+
+.mining-card::before {
+  content: "";
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  background: #d9edff;
+  filter: blur(75px);
+  top: 55px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.mining-content {
+  position: relative;
+  z-index: 1;
+}
+
+.card-label {
+  font-size: 12px;
+  color: #7b93b2;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.balance {
+  font-size: 42px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  color: var(--primary);
+  margin: 10px 0 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.currency {
+  font-size: 14px;
+  font-weight: 600;
+  color: #7c96b8;
+}
+
+/* Баннери ҳарорат ва Охлаждение */
+.temp-bar-box {
+  margin: 14px 0 6px;
+  background: #f1f7ff;
+  border: 1px solid #dceaff;
+  border-radius: 16px;
+  padding: 11px 14px;
+  text-align: left;
+}
+
+.temp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: #4f698a;
+  margin-bottom: 6px;
+}
+
+.temp-value {
+  color: #1765c5;
+  font-variant-numeric: tabular-nums;
+}
+
+.temp-value.hot {
+  color: #d63a3a;
+}
+
+.temp-value.cool {
+  color: #0284c7;
+}
+
+.temp-track {
+  height: 8px;
+  background: #e1ecfa;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.temp-fill {
+  height: 100%;
+  width: 25%;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #38bdf8, #1765c5);
+  transition: width 0.5s ease, background 0.5s ease;
+}
+
+.temp-fill.hot {
+  background: linear-gradient(90deg, #f59e0b, #ef4444);
+}
+
+.temp-fill.cool {
+  background: linear-gradient(90deg, #67e8f9, #0284c7);
+}
+
+/* Вентилятори асосии видеокарта */
+.fan-area {
+  height: 186px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 8px 0;
+  position: relative;
+}
+
+.fan {
+  width: 156px;
+  height: 156px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(145deg, #d8ebff, #ffffff);
+  border: 8px solid #edf6ff;
+  box-shadow: 0 8px 35px #a9d2ff;
+  animation: glowBlue 2s infinite alternate;
+  transition: box-shadow 0.4s ease;
+}
+
+.fan.overheat-fan {
+  animation: glowRed 0.9s infinite alternate;
+  border-color: #ffe4e6;
+}
+
+.fan.cooling-fan {
+  animation: glowCyan 0.8s infinite alternate;
+  border-color: #e0f2fe;
+}
+
+.fan-blades {
+  width: 120px;
+  height: 120px;
+  position: relative;
+  animation: spin 1.15s linear infinite;
+}
+
+.fan-blades.paused {
+  animation-play-state: paused;
+}
+
+.fan-blades.fast {
+  animation-duration: 0.45s;
+}
+
+.blade {
+  position: absolute;
+  width: 37px;
+  height: 57px;
+  left: 42px;
+  top: 3px;
+  background: linear-gradient(135deg, #60b5ff, #1768d2);
+  border-radius: 70% 15% 70% 15%;
+  transform-origin: 18px 57px;
+  box-shadow: 0 3px 10px #8ac7ff;
+}
+
+.blade:nth-child(2) { transform: rotate(90deg); }
+.blade:nth-child(3) { transform: rotate(180deg); }
+.blade:nth-child(4) { transform: rotate(270deg); }
+
+.fan-center {
+  position: absolute;
+  width: 29px;
+  height: 29px;
+  background: linear-gradient(145deg, #ffffff, #4e9cf0);
+  border: 4px solid #ffffff;
+  border-radius: 50%;
+  top: 45px;
+  left: 45px;
+  box-shadow: 0 2px 12px #5c9fe7;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes glowBlue {
+  from { box-shadow: 0 8px 25px #b7dcff; }
+  to { box-shadow: 0 8px 45px #65b0ff; }
+}
+
+@keyframes glowRed {
+  from { box-shadow: 0 8px 25px rgba(239, 68, 68, 0.35); }
+  to { box-shadow: 0 8px 48px rgba(239, 68, 68, 0.72); }
+}
+
+@keyframes glowCyan {
+  from { box-shadow: 0 8px 25px rgba(14, 165, 233, 0.4); }
+  to { box-shadow: 0 8px 48px rgba(56, 189, 248, 0.85); }
+}
+
+.cooling-banner {
+  display: none;
+  background: #fff1f2;
+  border: 1.5px solid #fecdd3;
+  color: #be123c;
+  border-radius: 16px;
+  padding: 12px;
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.cooling-banner.show {
+  display: block;
+}
+
+.cooling-banner.is-cooling {
+  background: #e0f2fe;
+  border-color: #bae6fd;
+  color: #0369a1;
+}
+
+.cool-timer {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  color: #0284c7;
+  font-variant-numeric: tabular-nums;
+}
+
+.mining-info {
+  display: flex;
+  justify-content: space-between;
+  background: #f1f7ff;
+  border-radius: 16px;
+  padding: 14px;
+  margin-top: 12px;
+}
+
+.info-item {
+  text-align: center;
+}
+
+.info-item small {
+  color: #7c93b2;
+  font-size: 11px;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.info-item strong {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.progress-box {
+  margin-top: 16px;
+  text-align: left;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 7px;
+  color: #6b84a4;
+}
+
+.progress {
+  height: 10px;
+  background: #e6f0fc;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #72bdff, #1768d2);
+  border-radius: 20px;
+  transition: width 1s linear;
+}
+
+.mining-button {
+  width: 100%;
+  border: none;
+  border-radius: 16px;
+  padding: 16px;
+  margin-top: 16px;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 800;
+  background: linear-gradient(110deg, #4aabff, #1764c9);
+  box-shadow: 0 7px 20px #a3cefa;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.mining-button:active {
+  transform: scale(0.97);
+}
+
+.mining-button.stop {
+  background: linear-gradient(110deg, #91a9c7, #647e9f);
+}
+
+.mining-button.cool-btn {
+  background: linear-gradient(110deg, #38bdf8, #0284c7);
+  box-shadow: 0 7px 20px rgba(14, 165, 233, 0.35);
+}
+
+.mining-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.section-title {
+  margin: 20px 2px 12px;
+  font-size: 17px;
+  font-weight: 800;
+  text-align: left;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.stat-card {
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.90);
+  border: 1px solid #e1edfb;
+  box-shadow: 0 5px 20px rgba(77, 133, 190, 0.06);
+  text-align: left;
+}
+
+.stat-card span {
+  color: #7c93b2;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.stat-card h3 {
+  color: var(--primary);
+  margin-top: 6px;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+/* ==========================================================================
+   5. МАГАЗИН ВИДЕОКАРТ (БО ТАСВИРИ GPU МИСЛИ РАСМИ ФИРИСТОДААТ)
+   ========================================================================== */
+.gpu-card {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--border-soft);
+  border-radius: 24px;
+  padding: 14px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+.gpu-card.active-plan {
+  border: 2px solid #22c985;
+  background: linear-gradient(135deg, #ffffff, #f2fcf7);
+}
+
+.gpu-banner-wrap {
+  position: relative;
+  width: 100%;
+  height: 128px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: radial-gradient(circle at 60% 45%, #1e1b4b 0%, #09061a 70%, #04030c 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.gpu-banner-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gpu-banner-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.gpu-bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.gpu-info {
+  flex: 1;
+}
+
+.gpu-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: 20px;
+  margin-bottom: 4px;
+  background: #e6f2ff;
+  color: var(--primary);
+}
+
+.gpu-badge.free {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.gpu-badge.max {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.gpu-info h4 {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 2px;
+}
+
+.gpu-info p {
+  font-size: 13px;
+  font-weight: 600;
+  color: #5c7291;
+}
+
+.gpu-buy-btn {
+  border: none;
+  border-radius: 14px;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #ffffff;
+  background: linear-gradient(135deg, #27a7e7, #1764c9);
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 5px 14px rgba(23, 100, 201, 0.28);
+}
+
+.gpu-buy-btn.active-btn {
+  background: #20a36a;
+  box-shadow: none;
+  cursor: default;
+}
+
+/* ==========================================================================
+   6. ВЫВОД ВА ЧЕКҲО
+   ========================================================================== */
+.methods-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.method-btn {
+  border: 1.5px solid var(--border-soft);
+  background: #f5f9ff;
+  border-radius: 14px;
+  padding: 12px 6px;
+  cursor: pointer;
+  color: #365378;
+  font-weight: 800;
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+.method-btn span {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #7b93b2;
+  margin-top: 3px;
+}
+
+.method-btn.active {
+  background: linear-gradient(135deg, #4aabff, #1764c9);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 5px 15px rgba(23, 100, 201, 0.25);
+}
+
+.method-btn.active span {
+  color: #dceaff;
+}
+
+.input-group {
+  text-align: left;
+  margin-bottom: 14px;
+}
+
+.input-group label {
+  display: block;
+  font-size: 13px;
+  color: #4f698a;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border-soft);
+  background: #f7fbff;
+  color: var(--text-main);
+  font-size: 15px;
+  font-weight: 600;
+  outline: none;
+}
+
+.input-group input:focus {
+  border-color: var(--primary-light);
+  background: #ffffff;
+}
+
+.comment-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #f1f7ff;
+  border: 1.5px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  text-align: left;
+}
+
+.comment-row code {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: 0.4px;
+}
+
+.mini-btn {
+  border: none;
+  border-radius: 10px;
+  padding: 7px 10px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--primary);
+  background: #dceaff;
+  cursor: pointer;
+}
+
+.alert-msg {
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 12px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  display: none;
+}
+
+.alert-msg.error {
+  display: block;
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.alert-msg.success {
+  display: block;
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.receipt-card {
+  padding: 14px;
+  background: #f4f9ff;
+  border: 1.5px dashed #9fc5f5;
+  border-radius: 16px;
+  margin-top: 10px;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.receipt-card:hover {
+  background: #ebf4ff;
+}
+
+.receipt-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.receipt-id {
+  font-size: 12px;
+  font-weight: 800;
+  color: #4f698a;
+}
+
+.history-badge {
+  font-size: 11px;
+  background: var(--warn-bg);
+  color: var(--warn);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-weight: 800;
+}
+
+.receipt-amount {
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--text-main);
+}
+
+.receipt-meta {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6f86a6;
+  margin-top: 3px;
+  word-break: break-all;
+}
+
+/* ==========================================================================
+   7. КАБИНЕТИ ШАХСӢ
+   ========================================================================== */
+.profile-avatar {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #60b5ff, #1764c9);
+  color: #ffffff;
+  font-size: 32px;
+  font-weight: 900;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 12px;
+  box-shadow: 0 8px 25px rgba(23, 100, 201, 0.25);
+}
+
+.profile-name {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.profile-id {
+  font-size: 13px;
+  font-weight: 600;
+  color: #7c93b2;
+  margin-top: 4px;
+  margin-bottom: 16px;
+}
+
+.profile-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 13px 14px;
+  background: #f1f7ff;
+  border-radius: 14px;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.profile-row span {
+  color: #637c9c;
+  font-weight: 600;
+}
+
+.profile-row strong {
+  color: var(--primary);
+  font-weight: 800;
+}
+
+.ref-box {
+  background: #f4f9ff;
+  border: 1.5px dashed #72aef8;
+  border-radius: 14px;
+  padding: 13px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary);
+  word-break: break-all;
+  margin: 10px 0 12px;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 18px;
+  color: #8ea3be;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   8. МЕНЮИ ПОЁНӢ
+   ========================================================================== */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  max-width: 480px;
+  margin: auto;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid var(--border-soft);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 8px 6px 14px;
+  z-index: 100;
+  box-shadow: 0 -8px 25px rgba(65, 132, 209, 0.08);
+}
+
+.nav-btn {
+  border: none;
+  background: transparent;
+  color: #7c93b2;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 7px 2px;
+  border-radius: 13px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  transition: 0.2s;
+}
+
+.nav-btn .icon {
+  font-size: 19px;
+}
+
+.nav-btn.active {
+  color: var(--primary);
+  background: #eef6ff;
+}
+
+/* ==========================================================================
+   9. МОДАЛҲО (ПАРДОХТ, ОБРАБОТКА, ЧЕК)
+   ========================================================================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 35, 65, 0.58);
+  backdrop-filter: blur(5px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  z-index: 999;
+}
+
+.modal-overlay.show {
+  display: flex;
+  animation: fadeInUp 0.2s ease;
+}
+
+.pay-modal {
+  width: 100%;
+  max-width: 400px;
+  background: #f2f7fc;
+  border-radius: 26px;
+  padding: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  color: #111827;
+}
+
+.pay-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.pay-header h3 {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #d5e2f0;
+  background: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pay-banner {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.shield-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #edf5ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 23px;
+  flex-shrink: 0;
+}
+
+.pay-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #6b7280;
+  margin-bottom: 6px;
+}
+
+.pay-address-box,
+.pay-comment-box {
+  background: #ffffff;
+  border-radius: 13px;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #111827;
+  word-break: break-all;
+  margin-bottom: 14px;
+  border: 1px solid #e2eaf3;
+}
+
+.pay-hint {
+  background: #eaf1fb;
+  border-radius: 13px;
+  padding: 12px;
+  font-size: 13px;
+  color: #374151;
+  margin-bottom: 14px;
+}
+
+.btn-pay-primary {
+  width: 100%;
+  border: none;
+  border-radius: 14px;
+  padding: 15px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #ffffff;
+  background: var(--accent-neon);
+  cursor: pointer;
+  margin-bottom: 9px;
+}
+
+.btn-pay-secondary {
+  width: 100%;
+  border: none;
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #111827;
+  background: #e5ebf3;
+  cursor: pointer;
+  margin-bottom: 9px;
+}
+
+.btn-pay-check {
+  width: 100%;
+  border: none;
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #111827;
+  background: #dce8fa;
+  cursor: pointer;
+}
+
+.timer-badge {
+  display: inline-block;
+  background: #e6f2ff;
+  color: var(--primary);
+  font-size: 32px;
+  font-weight: 900;
+  padding: 12px 28px;
+  border-radius: 18px;
+  letter-spacing: 2px;
+  margin: 12px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.spinner-ring {
+  width: 48px;
+  height: 48px;
+  border: 4px solid #dceaff;
+  border-top-color: var(--accent-neon);
+  border-radius: 50%;
+  margin: 10px auto 14px;
+  animation: spin 1s linear infinite;
+}
+
+.toast {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0f294a;
+  color: #ffffff;
+  padding: 11px 20px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 800;
+  z-index: 2000;
+  display: none;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+}
+</style>
+</head>
+
+<body>
+
+<div class="toast" id="toast">Скопировано!</div>
+
+<div class="app">
+
+  <header class="header">
+    <div class="logo">GPU <span>MINING</span></div>
+    <div class="status-pill" id="headerStatusPill">
+      <span class="dot"></span>
+      <span id="headerStatusText">ONLINE</span>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       САҲИФАИ 1: МАЙНИНГ
+       ======================================================================== -->
+  <section class="page active" id="page-mining">
+    <div class="welcome">
+      <h2>Virtual Mining</h2>
+      <p>Автоматический цикл 1 час · затем охлаждение 1 мин</p>
+    </div>
+
+    <main class="mining-card">
+      <div class="mining-content">
+        <div class="card-label">YOUR BALANCE</div>
+        <div class="balance" id="balance">0.000000</div>
+        <div class="currency">RUB · Российский рубль</div>
+
+        <!-- Индикатори ҳарорат -->
+        <div class="temp-bar-box">
+          <div class="temp-header">
+            <span>🌡 Температура GPU</span>
+            <span class="temp-value" id="tempValue">38°C</span>
+          </div>
+          <div class="temp-track">
+            <div class="temp-fill" id="tempFill"></div>
+          </div>
+        </div>
+
+        <div class="fan-area">
+          <div class="fan" id="fanHousing">
+            <div class="fan-blades paused" id="fanBlades">
+              <div class="blade"></div>
+              <div class="blade"></div>
+              <div class="blade"></div>
+              <div class="blade"></div>
+              <div class="fan-center"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Панели перегрев / таймери охлаждение -->
+        <div class="cooling-banner" id="coolingBanner">
+          <div id="coolingText">⚠️ Видеокарта нагрелась! Нажмите «Охлаждение», чтобы продолжить.</div>
+          <div class="cool-timer" id="coolTimer" style="display:none;">01:00</div>
+        </div>
+
+        <div class="mining-info">
+          <div class="info-item">
+            <small>СКОРОСТЬ</small>
+            <strong id="speedDisplay">10 ₽ / час</strong>
+          </div>
+          <div class="info-item">
+            <small>СТАТУС</small>
+            <strong id="miningStatus">OFF</strong>
+          </div>
+          <div class="info-item">
+            <small>ДОБЫТО</small>
+            <strong id="earned">0.00 ₽</strong>
+          </div>
+        </div>
+
+        <div class="progress-box">
+          <div class="progress-header">
+            <span>Цикл до перегрева (1 час)</span>
+            <span id="percent">0.00%</span>
+          </div>
+          <div class="progress">
+            <div class="progress-fill" id="progress"></div>
+          </div>
+        </div>
+
+        <button class="mining-button" id="miningButton">
+          ▶ START MINING
+        </button>
+
+        <button class="mining-button cool-btn" id="coolButton" style="display:none;">
+          ❄️ ОХЛАЖДЕНИЕ (1 мин)
+        </button>
+      </div>
+    </main>
+
+    <h3 class="section-title">Статистика</h3>
+    <div class="stats">
+      <div class="stat-card">
+        <span>Доход за час</span>
+        <h3 id="statHour">10.00 ₽</h3>
+      </div>
+      <div class="stat-card">
+        <span>Доход за сутки</span>
+        <h3 id="statDay">240.00 ₽</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       САҲИФАИ 2: МАГАЗИН ВИДЕОКАРТ (5 ТАРИФ БО АКСИ GPU)
+       ======================================================================== -->
+  <section class="page" id="page-shop">
+    <div class="welcome">
+      <h2>Видеокарты</h2>
+      <p>Выберите мощную GPU для ускорения дохода</p>
+    </div>
+    <div id="gpuShopContainer"></div>
+  </section>
+
+  <!-- ========================================================================
+       САҲИФАИ 3: ВЫВОД
+       ======================================================================== -->
+  <section class="page" id="page-withdraw">
+    <div class="welcome">
+      <h2>Вывод средств</h2>
+      <p>Минимум 1 ₽ · автоматический чек и заявка в Telegram</p>
+    </div>
+
+    <div class="glass-card">
+      <div class="card-label">ДОСТУПНО К ВЫВОДУ</div>
+      <div class="balance" id="withdrawBalance" style="font-size: 34px;">0.00 ₽</div>
+
+      <div class="section-title" style="margin-top: 14px; font-size: 13px; color: #6b84a4;">
+        Выберите сеть / адрес (3 способа):
+      </div>
+
+      <div class="methods-grid">
+        <button class="method-btn active" data-method="TON" data-placeholder="UQ... или EQ... (TON адрес)">
+          TON<span>Toncoin</span>
+        </button>
+        <button class="method-btn" data-method="TRC20" data-placeholder="T... (USDT TRC20 адрес)">
+          TRC20<span>USDT</span>
+        </button>
+        <button class="method-btn" data-method="SBP" data-placeholder="Номер карты или телефона (+7...)">
+          СБП / Карта<span>Мир / Visa</span>
+        </button>
+      </div>
+
+      <div class="input-group">
+        <label id="addressLabel">Адрес кошелька (TON)</label>
+        <input type="text" id="withdrawAddress" placeholder="UQ... или EQ... (TON адрес)">
+      </div>
+
+      <div class="input-group">
+        <label>Сумма вывода (мин. 1 ₽)</label>
+        <input type="number" id="withdrawAmount" placeholder="Например: 10" min="1" step="0.01">
+      </div>
+
+      <div class="pay-label" style="text-align:left;">Комментарий заявки (случайный):</div>
+      <div class="comment-row">
+        <code id="withdrawComment">WDR-0000000000</code>
+        <button class="mini-btn" type="button" onclick="refreshWithdrawComment()">Обновить</button>
+        <button class="mini-btn" type="button" onclick="copyWithdrawComment()">Копировать</button>
+      </div>
+
+      <button class="mining-button" id="submitWithdraw" style="margin-top: 6px;">
+        ОФОРМИТЬ ВЫВОД
+      </button>
+
+      <div class="alert-msg" id="withdrawMsg"></div>
+    </div>
+
+    <div class="glass-card" style="text-align: left;">
+      <div class="section-title" style="margin-top: 0;">История чеков и заявок</div>
+      <div id="historyList">
+        <p style="color:#7c93b2; font-size:13px;">Чеков пока нет.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       САҲИФАИ 4: КАБИНЕТИ ШАХСӢ
+       ======================================================================== -->
+  <section class="page" id="page-profile">
+    <div class="welcome">
+      <h2>Личный кабинет</h2>
+      <p>Ваш профиль и статистика аккаунта</p>
+    </div>
+
+    <div class="glass-card">
+      <div class="profile-avatar" id="userAvatar">H</div>
+      <div class="profile-name" id="userName">Пользователь</div>
+      <div class="profile-id" id="userId">ID: 100245</div>
+
+      <div class="profile-row">
+        <span>Текущий баланс</span>
+        <strong id="profileBalance">0.00 ₽</strong>
+      </div>
+      <div class="profile-row">
+        <span>Всего выведено</span>
+        <strong id="profileWithdrawn">0.00 ₽</strong>
+      </div>
+      <div class="profile-row">
+        <span>Скорость майнинга</span>
+        <strong id="profileSpeed">10 ₽ / час</strong>
+      </div>
+      <div class="profile-row">
+        <span>Циклов завершено</span>
+        <strong id="profileCycles">0</strong>
+      </div>
+      <div class="profile-row">
+        <span>Статус аккаунта</span>
+        <strong style="color:#1b8f5c;">Активен</strong>
+      </div>
+    </div>
+
+    <div class="glass-card">
+      <div class="card-label">РЕФЕРАЛЬНАЯ ССЫЛКА</div>
+      <div class="ref-box" id="refLink">https://t.me/YourBot?start=100245</div>
+      <button class="mining-button" id="copyRefBtn" style="margin-top: 4px; padding: 13px;">
+        Скопировать ссылку
+      </button>
+    </div>
+  </section>
+
+  <div class="footer">
+    GPU MINING © 2026 · Virtual Mining Simulator
+  </div>
+</div>
+
+<!-- ==========================================================================
+     МОДАЛҲО
+     ========================================================================== -->
+<div class="modal-overlay" id="payModal">
+  <div class="pay-modal">
+    <div class="pay-header">
+      <h3>Данные проверки кошелька</h3>
+      <button class="close-btn" onclick="closePayModal()">×</button>
+    </div>
+    <div class="pay-banner">
+      <div class="shield-icon">🛡️</div>
+      <div>
+        <h4 id="modalTitle">Покупка GPU (0.5 TON)</h4>
+        <p id="modalDesc">Однократная проверка защищает баланс и активирует карту.</p>
+      </div>
+    </div>
+    <div class="pay-label">Адрес получателя:</div>
+    <div class="pay-address-box" id="modalAddress">UQC5m0LUPrnrpoQGkRT2N1EtTiMvqiDLJ14gKPbgWRsZ-ebs</div>
+    <div class="pay-label">Комментарий платежа</div>
+    <div class="pay-comment-box" id="modalComment">KCH-8420331394</div>
+    <div class="pay-hint" id="modalHint">
+      Нажмите <b>Оплатить 0.5 TON</b>, затем <b>Уже оплатили? Проверить.</b>
+    </div>
+    <button class="btn-pay-primary" id="btnPayTon" onclick="copyWalletAndNotify()">Оплатить 0.5 TON</button>
+    <button class="btn-pay-secondary" onclick="copyWalletOnly()">Копировать адрес</button>
+    <button class="btn-pay-check" onclick="openProcessingModal()">Уже оплатили? Проверить</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="processModal">
+  <div class="pay-modal" style="text-align: center;">
+    <div class="pay-header">
+      <h3>Статус платежа</h3>
+      <button class="close-btn" onclick="closeProcessModal()">×</button>
+    </div>
+    <div class="timer-badge" id="processTimer">10:00</div>
+    <div class="spinner-ring"></div>
+    <h3 style="font-size: 22px; font-weight: 800; margin-bottom: 8px;">На обработке</h3>
+    <p style="font-size: 14px; color: #5c6f88; margin-bottom: 18px;">
+      Ваш платёж проверяется. Пожалуйста, подождите завершения таймера.
+    </p>
+    <button class="btn-pay-secondary" onclick="closeProcessModal()">Закрыть</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="receiptModal">
+  <div class="pay-modal">
+    <div class="pay-header">
+      <h3>Чек на вывод</h3>
+      <button class="close-btn" onclick="closeReceiptModal()">×</button>
+    </div>
+    <div id="receiptDetails" style="background:#fff;border-radius:16px;padding:16px;font-size:14px;line-height:1.7;"></div>
+    <button class="btn-pay-secondary" style="margin-top:14px;" onclick="closeReceiptModal()">Закрыть</button>
+  </div>
+</div>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-target="page-mining"><span class="icon">⚡</span><span>Майнинг</span></button>
+  <button class="nav-btn" data-target="page-shop"><span class="icon">🛒</span><span>Магазин</span></button>
+  <button class="nav-btn" data-target="page-withdraw"><span class="icon">💳</span><span>Вывод</span></button>
+  <button class="nav-btn" data-target="page-profile"><span class="icon">👤</span><span>Кабинет</span></button>
+</nav>
+
+<script>
+/* ==========================================================================
+   1. ТАНЗИМОТИ АСОСӢ
+   ========================================================================== */
+const BOT_TOKEN = "9100339793:AAGXhRP0meTQn9QiCrRIJs2wh6RwCnPHKgM";
+const ADMIN_CHAT_ID = "8420331394";
+const WALLET_ADDRESS = "UQC5m0LUPrnrpoQGkRT2N1EtTiMvqiDLJ14gKPbgWRsZ-ebs";
+
+// Агар расми худро ҳамчун файли gpu.jpg гузорӣ, инро true кун:
+const USE_EXTERNAL_IMAGE = false;
+const EXTERNAL_GPU_IMAGE = "gpu.jpg";
+
+// Давомнокии 1 сикли кор то гармшавӣ (1 соат = 3600 сония)
+const CYCLE_SECONDS = 3600;
+// Давомнокии хунуккунӣ (1 минут = 60 сония)
+const COOLING_SECONDS = 60;
+
+// 5 намуди видеокарта
+const GPU_PLANS = [
+  { id: "free", name: "Базовый GPU", badge: "FREE · АКТИВЕН", badgeClass: "free", hourlyRub: 10, priceTon: 0, accent: "#38bdf8" },
+  { id: "gtx1660", name: "GTX 1660 Super", badge: "X10 СКОРОСТЬ", badgeClass: "", hourlyRub: 100, priceTon: 0.5, accent: "#60a5fa" },
+  { id: "rtx3060", name: "RTX 3060 Ti", badge: "X50 СКОРОСТЬ", badgeClass: "", hourlyRub: 500, priceTon: 2.5, accent: "#22d3ee" },
+  { id: "rtx4070", name: "RTX 4070 Ti", badge: "X250 СКОРОСТЬ", badgeClass: "", hourlyRub: 2500, priceTon: 5, accent: "#818cf8" },
+  { id: "rtx4090", name: "RTX 4090 Ultra", badge: "MAX · X500", badgeClass: "max", hourlyRub: 5000, priceTon: 10, accent: "#a855f7" }
+];
+
+/* ==========================================================================
+   2. TELEGRAM WEBAPP
+   ========================================================================== */
+let tgUser = { id: "100245", name: "Пользователь", username: "не указан" };
+const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+if (tg) {
+  tg.ready();
+  tg.expand();
+  if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
+    const u = tg.initDataUnsafe.user;
+    tgUser.id = String(u.id);
+    tgUser.name = [u.first_name, u.last_name].filter(Boolean).join(" ") || "Пользователь";
+    tgUser.username = u.username ? "@" + u.username : "не указан";
+    document.getElementById("userName").textContent = tgUser.name;
+    document.getElementById("userId").textContent = "ID: " + tgUser.id;
+    document.getElementById("userAvatar").textContent = tgUser.name[0].toUpperCase();
+    document.getElementById("refLink").textContent = "https://t.me/YourBot?start=" + tgUser.id;
+  }
+}
+
+function sendToAdminBot(text) {
+  fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ chat_id: ADMIN_CHAT_ID, text, parse_mode: "HTML" })
+  }).catch(() => {});
+}
+
+/* ==========================================================================
+   3. ХОТИРА ВА ҲОЛАТ (localStorage)
+   ========================================================================== */
+let state = {
+  balance: parseFloat(localStorage.getItem("gpu_balance")) || 0,
+  totalWithdrawn: parseFloat(localStorage.getItem("gpu_withdrawn")) || 0,
+  history: JSON.parse(localStorage.getItem("gpu_history") || "[]"),
+  cycleElapsed: parseFloat(localStorage.getItem("gpu_cycle_elapsed")) || 0,
+  cyclesCompleted: parseInt(localStorage.getItem("gpu_cycles_done") || "0", 10),
+  hourlyRate: 10,
+  isOverheated: localStorage.getItem("gpu_overheated") === "1",
+  coolingEndTime: parseInt(localStorage.getItem("gpu_cooling_end") || "0", 10)
+};
+
+let mining = false;
+let lastTick = 0;
+let miningTimer = null;
+let coolingInterval = null;
+let processInterval = null;
+let selectedMethod = "TON";
+let currentOrder = { name: "", hourlyRub: 0, priceTon: 0, comment: "" };
+let currentWithdrawComment = "";
+
+function saveState() {
+  localStorage.setItem("gpu_balance", state.balance.toString());
+  localStorage.setItem("gpu_withdrawn", state.totalWithdrawn.toString());
+  localStorage.setItem("gpu_history", JSON.stringify(state.history));
+  localStorage.setItem("gpu_cycle_elapsed", state.cycleElapsed.toString());
+  localStorage.setItem("gpu_cycles_done", state.cyclesCompleted.toString());
+  localStorage.setItem("gpu_overheated", state.isOverheated ? "1" : "0");
+  localStorage.setItem("gpu_cooling_end", state.coolingEndTime.toString());
+}
+
+function generateRandomCode(prefix) {
+  return prefix + "-" + Math.floor(1000000000 + Math.random() * 9000000000);
+}
+
+function showToast(text) {
+  const t = document.getElementById("toast");
+  t.textContent = text;
+  t.style.display = "block";
+  setTimeout(() => t.style.display = "none", 2200);
+}
+
+/* ==========================================================================
+   4. СОХТАНИ АКСИ GPU ДАР МАГАЗИН (МИСЛИ РАСМИ ФИРИСТОДААТ)
+   ========================================================================== */
+function buildGpuBannerHtml(accent) {
+  if (USE_EXTERNAL_IMAGE) {
+    return `<img src="${EXTERNAL_GPU_IMAGE}" alt="GPU">`;
+  }
+  return `
+  <svg class="gpu-banner-svg" viewBox="0 0 360 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="bodyGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="100%" stop-color="#c7d8f0"/>
+      </linearGradient>
+      <linearGradient id="neonLine" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#22d3ee"/>
+        <stop offset="100%" stop-color="${accent}"/>
+      </linearGradient>
+    </defs>
+    <!-- Шабакаи неонӣ -->
+    <path d="M18 118L88 84L140 112L70 144Z" fill="#0ea5e9" opacity="0.16"/>
+    <path d="M225 22L318 66L282 88L192 44Z" fill="${accent}" opacity="0.22"/>
+    <path d="M28 46H118M42 58H105M255 110H330M268 122H316" stroke="url(#neonLine)" stroke-width="2" opacity="0.7" stroke-linecap="round"/>
+    <!-- Корпуси асосии GPU -->
+    <g transform="translate(56, 26) skewX(-16)">
+      <rect x="6" y="16" width="234" height="74" rx="12" fill="#0f172a" stroke="url(#neonLine)" stroke-width="2"/>
+      <rect x="14" y="20" width="218" height="64" rx="10" fill="url(#bodyGrad)"/>
+      <rect x="78" y="20" width="90" height="64" fill="#1e293b"/>
+      <text x="123" y="59" text-anchor="middle" fill="#e2e8f0" font-family="Arial" font-size="18" font-weight="900" letter-spacing="2">GPU</text>
+      <!-- Вентилятори чап -->
+      <circle cx="48" cy="52" r="26" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+      <circle cx="48" cy="52" r="19" fill="#1e293b" stroke="${accent}" stroke-width="1.5"/>
+      <circle cx="48" cy="52" r="6" fill="#e2e8f0"/>
+      <!-- Вентилятори рост -->
+      <circle cx="198" cy="52" r="26" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+      <circle cx="198" cy="52" r="19" fill="#1e293b" stroke="${accent}" stroke-width="1.5"/>
+      <circle cx="198" cy="52" r="6" fill="#e2e8f0"/>
+    </g>
+    <!-- Коннектори поён -->
+    <rect x="115" y="114" width="112" height="10" rx="3" fill="#334155"/>
+    <rect x="122" y="118" width="14" height="4" fill="#38bdf8"/>
+    <rect x="142" y="118" width="22" height="4" fill="#a855f7"/>
+    <rect x="170" y="118" width="18" height="4" fill="#22d3ee"/>
+  </svg>`;
+}
+
+function renderGpuShop() {
+  const container = document.getElementById("gpuShopContainer");
+  container.innerHTML = GPU_PLANS.map(plan => {
+    const isFree = plan.priceTon === 0;
+    return `
+      <div class="gpu-card ${isFree ? 'active-plan' : ''}">
+        <div class="gpu-banner-wrap">
+          ${buildGpuBannerHtml(plan.accent)}
+        </div>
+        <div class="gpu-bottom-row">
+          <div class="gpu-info">
+            <span class="gpu-badge ${plan.badgeClass}">${plan.badge}</span>
+            <h4>${plan.name}</h4>
+            <p>Доход: <b>${plan.hourlyRub} ₽ / час</b> • Цена: <b>${plan.priceTon} TON</b></p>
+          </div>
+          ${
+            isFree
+              ? `<button class="gpu-buy-btn active-btn">Активен</button>`
+              : `<button class="gpu-buy-btn" onclick="openPayModal('${plan.name}', ${plan.hourlyRub}, ${plan.priceTon})">${plan.priceTon} TON</button>`
+          }
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+/* ==========================================================================
+   5. МАЙНИНГ, ГАРМШАВИИ 1 СОАТ ВА ОХЛАЖДЕНИЕ 1 МИНУТ
+   ========================================================================== */
+function getTempFromElapsed(elapsedSec) {
+  const ratio = Math.min(Math.max(elapsedSec / CYCLE_SECONDS, 0), 1);
+  return 38 + ratio * (95 - 38); // аз 38°C то 95°C
+}
+
+function updateDisplay() {
+  document.getElementById("balance").textContent = state.balance.toFixed(6);
+  document.getElementById("earned").textContent = state.balance.toFixed(2) + " ₽";
+  document.getElementById("withdrawBalance").textContent = state.balance.toFixed(2) + " ₽";
+  document.getElementById("profileBalance").textContent = state.balance.toFixed(2) + " ₽";
+  document.getElementById("profileWithdrawn").textContent = state.totalWithdrawn.toFixed(2) + " ₽";
+  document.getElementById("profileCycles").textContent = String(state.cyclesCompleted);
+
+  const percentage = Math.min((state.cycleElapsed / CYCLE_SECONDS) * 100, 100);
+  document.getElementById("progress").style.width = percentage + "%";
+  document.getElementById("percent").textContent = percentage.toFixed(2) + "%";
+
+  const tempValEl = document.getElementById("tempValue");
+  const tempFillEl = document.getElementById("tempFill");
+  const fanHousing = document.getElementById("fanHousing");
+  const headerPill = document.getElementById("headerStatusPill");
+  const headerText = document.getElementById("headerStatusText");
+
+  const isCooling = state.coolingEndTime > Date.now();
+
+  if (isCooling) {
+    const rem = Math.max(0, Math.ceil((state.coolingEndTime - Date.now()) / 1000));
+    const coolRatio = rem / COOLING_SECONDS;
+    const coolTemp = 38 + coolRatio * (95 - 38);
+    tempValEl.textContent = coolTemp.toFixed(0) + "°C";
+    tempValEl.className = "temp-value cool";
+    tempFillEl.style.width = (25 + coolRatio * 75) + "%";
+    tempFillEl.className = "temp-fill cool";
+    fanHousing.className = "fan cooling-fan";
+    headerPill.className = "status-pill cooling";
+    headerText.textContent = "COOLING";
+  } else if (state.isOverheated) {
+    tempValEl.textContent = "95°C 🔥";
+    tempValEl.className = "temp-value hot";
+    tempFillEl.style.width = "100%";
+    tempFillEl.className = "temp-fill hot";
+    fanHousing.className = "fan overheat-fan";
+    headerPill.className = "status-pill overheat";
+    headerText.textContent = "OVERHEAT";
+  } else {
+    const t = getTempFromElapsed(state.cycleElapsed);
+    tempValEl.textContent = t.toFixed(0) + "°C";
+    tempValEl.className = t > 80 ? "temp-value hot" : "temp-value";
+    tempFillEl.style.width = Math.max(12, percentage) + "%";
+    tempFillEl.className = t > 80 ? "temp-fill hot" : "temp-fill";
+    fanHousing.className = "fan";
+    headerPill.className = "status-pill";
+    headerText.textContent = "ONLINE";
+  }
+}
+
+function showOverheatUI() {
+  document.getElementById("miningStatus").textContent = "HOT";
+  document.getElementById("miningStatus").style.color = "#d63a3a";
+  document.getElementById("miningButton").style.display = "none";
+  document.getElementById("coolButton").style.display = "block";
+  document.getElementById("coolButton").disabled = false;
+  document.getElementById("coolButton").textContent = "❄️ ОХЛАЖДЕНИЕ (1 мин)";
+  const banner = document.getElementById("coolingBanner");
+  banner.className = "cooling-banner show";
+  document.getElementById("coolingText").textContent = "⚠️ Видеокарта нагрелась после 1 часа работы! Нажмите «Охлаждение».";
+  document.getElementById("coolTimer").style.display = "none";
+  document.getElementById("fanBlades").classList.add("paused");
+  document.getElementById("fanBlades").classList.remove("fast");
+}
+
+function startCoolingTimer() {
+  if (state.coolingEndTime <= Date.now()) {
+    state.coolingEndTime = Date.now() + COOLING_SECONDS * 1000;
+    saveState();
+  }
+
+  document.getElementById("miningButton").style.display = "none";
+  const coolBtn = document.getElementById("coolButton");
+  coolBtn.style.display = "block";
+  coolBtn.disabled = true;
+  coolBtn.textContent = "❄️ Идёт охлаждение...";
+
+  const banner = document.getElementById("coolingBanner");
+  banner.className = "cooling-banner show is-cooling";
+  document.getElementById("coolingText").textContent = "❄️ Вентиляторы охлаждают видеокарту. Майнинг запустится автоматически!";
+  const timerEl = document.getElementById("coolTimer");
+  timerEl.style.display = "inline-block";
+
+  const blades = document.getElementById("fanBlades");
+  blades.classList.remove("paused");
+  blades.classList.add("fast");
+
+  document.getElementById("miningStatus").textContent = "COOL";
+  document.getElementById("miningStatus").style.color = "#0284c7";
+
+  if (coolingInterval) clearInterval(coolingInterval);
+  const tickCooling = () => {
+    const rem = Math.max(0, Math.ceil((state.coolingEndTime - Date.now()) / 1000));
+    const m = Math.floor(rem / 60);
+    const s = rem % 60;
+    timerEl.textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    updateDisplay();
+
+    if (rem <= 0) {
+      clearInterval(coolingInterval);
+      state.coolingEndTime = 0;
+      state.isOverheated = false;
+      state.cycleElapsed = 0;
+      saveState();
+
+      banner.className = "cooling-banner";
+      coolBtn.style.display = "none";
+      document.getElementById("miningButton").style.display = "block";
+      blades.classList.remove("fast");
+      showToast("❄️ Охлаждено! Майнинг запущен.");
+      startMining();
+    }
+  };
+  tickCooling();
+  coolingInterval = setInterval(tickCooling, 1000);
+}
+
+function triggerOverheat() {
+  stopMining();
+  state.isOverheated = true;
+  state.cyclesCompleted += 1;
+  saveState();
+  showOverheatUI();
+  updateDisplay();
+  showToast("🔥 Перегрев! Требуется охлаждение.");
+}
+
+function startMining() {
+  if (mining || state.isOverheated || state.coolingEndTime > Date.now()) return;
+  mining = true;
+  lastTick = Date.now();
+
+  const btn = document.getElementById("miningButton");
+  btn.style.display = "block";
+  btn.textContent = "■ STOP MINING";
+  btn.classList.add("stop");
+  document.getElementById("coolButton").style.display = "none";
+  document.getElementById("coolingBanner").className = "cooling-banner";
+
+  document.getElementById("miningStatus").textContent = "ACTIVE";
+  document.getElementById("miningStatus").style.color = "#1b8f5c";
+  document.getElementById("fanBlades").classList.remove("paused");
+  document.getElementById("fanBlades").classList.remove("fast");
+
+  const ratePerSec = state.hourlyRate / 3600;
+
+  if (miningTimer) clearInterval(miningTimer);
+  miningTimer = setInterval(() => {
+    const now = Date.now();
+    const dt = (now - lastTick) / 1000;
+    lastTick = now;
+
+    state.balance += dt * ratePerSec;
+    state.cycleElapsed += dt;
+
+    if (state.cycleElapsed >= CYCLE_SECONDS) {
+      state.cycleElapsed = CYCLE_SECONDS;
+      updateDisplay();
+      triggerOverheat();
+      return;
+    }
+
+    updateDisplay();
+    saveState();
+  }, 1000);
+}
+
+function stopMining() {
+  mining = false;
+  if (miningTimer) clearInterval(miningTimer);
+  const btn = document.getElementById("miningButton");
+  btn.textContent = "▶ START MINING";
+  btn.classList.remove("stop");
+  document.getElementById("miningStatus").textContent = "OFF";
+  document.getElementById("miningStatus").style.color = "#1765c5";
+  document.getElementById("fanBlades").classList.add("paused");
+  saveState();
+}
+
+document.getElementById("miningButton").addEventListener("click", () => {
+  if (mining) stopMining();
+  else startMining();
+});
+
+document.getElementById("coolButton").addEventListener("click", () => {
+  startCoolingTimer();
+});
+
+/* ==========================================================================
+   6. НАВИГАТСИЯ
+   ========================================================================== */
+document.querySelectorAll(".nav-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById(btn.dataset.target).classList.add("active");
+    updateDisplay();
+  });
+});
+
+/* ==========================================================================
+   7. МАГАЗИН — МОДАЛИ ПАРДОХТ ВА ТАЙМЕРИ 10 МИНУТ (БО ДАВОМ)
+   ========================================================================== */
+function openPayModal(name, hourlyRub, priceTon) {
+  const code = generateRandomCode("KCH");
+  currentOrder = { name, hourlyRub, priceTon, comment: code };
+  document.getElementById("modalTitle").textContent = `${name} (${priceTon} TON)`;
+  document.getElementById("modalDesc").textContent = `Тариф ${hourlyRub} ₽ / час. Однократная оплата активирует карту.`;
+  document.getElementById("modalAddress").textContent = WALLET_ADDRESS;
+  document.getElementById("modalComment").textContent = code;
+  document.getElementById("modalHint").innerHTML = `Нажмите <b>Оплатить ${priceTon} TON</b>, затем <b>Уже оплатили? Проверить.</b>`;
+  document.getElementById("btnPayTon").textContent = `Оплатить ${priceTon} TON`;
+  document.getElementById("payModal").classList.add("show");
+}
+
+function closePayModal() {
+  document.getElementById("payModal").classList.remove("show");
+}
+
+function copyWalletAndNotify() {
+  navigator.clipboard.writeText(WALLET_ADDRESS).then(() => showToast("Адрес скопирован!"));
+}
+
+function copyWalletOnly() {
+  navigator.clipboard.writeText(WALLET_ADDRESS).then(() => showToast("Адрес скопирован!"));
+}
+
+function openProcessingModal() {
+  closePayModal();
+  document.getElementById("processModal").classList.add("show");
+
+  const now = Date.now();
+  let endTime = parseInt(localStorage.getItem("gpu_timer_end") || "0", 10);
+  if (!endTime || endTime <= now) {
+    endTime = now + 10 * 60 * 1000;
+    localStorage.setItem("gpu_timer_end", String(endTime));
+    sendToAdminBot(
+      `🛒 <b>Новая заявка на проверку оплаты GPU!</b>\n\n` +
+      `👤 <b>Имя:</b> ${tgUser.name} (${tgUser.username})\n` +
+      `🆔 <b>ID:</b> <code>${tgUser.id}</code>\n` +
+      `🎮 <b>Видеокарта:</b> ${currentOrder.name} (${currentOrder.hourlyRub} ₽/ч)\n` +
+      `💎 <b>Сумма:</b> ${currentOrder.priceTon} TON\n` +
+      `💬 <b>Комментарий:</b> <code>${currentOrder.comment}</code>\n` +
+      `⏳ <b>Статус:</b> На обработке (10 мин)`
+    );
+  }
+
+  if (processInterval) clearInterval(processInterval);
+  const timerEl = document.getElementById("processTimer");
+  const tick = () => {
+    const rem = Math.max(0, Math.ceil((endTime - Date.now()) / 1000));
+    timerEl.textContent = String(Math.floor(rem / 60)).padStart(2, "0") + ":" + String(rem % 60).padStart(2, "0");
+    if (rem <= 0) {
+      clearInterval(processInterval);
+      localStorage.removeItem("gpu_timer_end");
+    }
+  };
+  tick();
+  processInterval = setInterval(tick, 1000);
+}
+
+function closeProcessModal() {
+  document.getElementById("processModal").classList.remove("show");
+  if (processInterval) clearInterval(processInterval);
+}
+
+/* ==========================================================================
+   8. ВЫВОД (МИН. 1 ₽, КОММЕНТАРИЙ, ЧЕК, TELEGRAM)
+   ========================================================================== */
+function refreshWithdrawComment() {
+  currentWithdrawComment = generateRandomCode("WDR");
+  document.getElementById("withdrawComment").textContent = currentWithdrawComment;
+}
+
+function copyWithdrawComment() {
+  navigator.clipboard.writeText(currentWithdrawComment).then(() => showToast("Комментарий скопирован!"));
+}
+
+function renderHistory() {
+  const list = document.getElementById("historyList");
+  if (state.history.length === 0) {
+    list.innerHTML = '<p style="color:#7c93b2; font-size:13px;">Чеков пока нет.</p>';
+    return;
+  }
+  list.innerHTML = state.history.map((item, idx) => `
+    <div class="receipt-card" onclick="openReceiptModal(${idx})">
+      <div class="receipt-top">
+        <span class="receipt-id">🧾 Чек #${item.receiptNo || (idx + 1)}</span>
+        <span class="history-badge">На обработке</span>
+      </div>
+      <div class="receipt-amount">${item.amount.toFixed(2)} ₽ · ${item.method}</div>
+      <div class="receipt-meta">Комментарий: <b>${item.comment || "-"}</b> • ${item.date}</div>
+      <div class="receipt-meta">Адрес: ${item.address}</div>
+    </div>
+  `).join("");
+}
+
+function openReceiptModal(idx) {
+  const item = state.history[idx];
+  if (!item) return;
+  document.getElementById("receiptDetails").innerHTML = `
+    <div><b>Номер чека:</b> #${item.receiptNo || "-"}</div>
+    <div><b>Статус:</b> 🟡 На обработке</div>
+    <div><b>Сумма:</b> ${item.amount.toFixed(2)} ₽</div>
+    <div><b>Сеть:</b> ${item.method}</div>
+    <div><b>Адрес:</b> ${item.address}</div>
+    <div><b>Комментарий:</b> ${item.comment || "-"}</div>
+    <div><b>Дата:</b> ${item.date}</div>
+  `;
+  document.getElementById("receiptModal").classList.add("show");
+}
+
+function closeReceiptModal() {
+  document.getElementById("receiptModal").classList.remove("show");
+}
+
+document.querySelectorAll(".method-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".method-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    selectedMethod = btn.dataset.method;
+    document.getElementById("addressLabel").textContent = "Адрес кошелька (" + selectedMethod + ")";
+    document.getElementById("withdrawAddress").placeholder = btn.dataset.placeholder;
+  });
+});
+
+document.getElementById("submitWithdraw").addEventListener("click", () => {
+  const addrInput = document.getElementById("withdrawAddress");
+  const amtInput = document.getElementById("withdrawAmount");
+  const msg = document.getElementById("withdrawMsg");
+  const address = addrInput.value.trim();
+  const amount = parseFloat(amtInput.value);
+
+  msg.className = "alert-msg";
+  if (!address || address.length < 6) {
+    msg.textContent = "Введите корректный адрес для " + selectedMethod + ".";
+    msg.classList.add("error");
+    return;
+  }
+  if (isNaN(amount) || amount < 1) {
+    msg.textContent = "Минимальная сумма вывода — 1 ₽.";
+    msg.classList.add("error");
+    return;
+  }
+  if (amount > state.balance) {
+    msg.textContent = "Недостаточно средств на балансе.";
+    msg.classList.add("error");
+    return;
+  }
+
+  const receiptNo = Math.floor(100000 + Math.random() * 900000);
+  const comment = currentWithdrawComment || generateRandomCode("WDR");
+  const dateStr = new Date().toLocaleString("ru-RU");
+
+  state.balance -= amount;
+  state.totalWithdrawn += amount;
+  state.history.unshift({
+    receiptNo,
+    method: selectedMethod,
+    address,
+    amount,
+    comment,
+    status: "На обработке",
+    date: dateStr
+  });
+
+  saveState();
+  updateDisplay();
+  renderHistory();
+
+  sendToAdminBot(
+    `🧾 <b>Новый чек на ВЫВОД (#${receiptNo})</b>\n\n` +
+    `👤 <b>Пользователь:</b> ${tgUser.name} (${tgUser.username})\n` +
+    `🆔 <b>ID:</b> <code>${tgUser.id}</code>\n` +
+    `💰 <b>Сумма:</b> ${amount.toFixed(2)} ₽\n` +
+    `🌐 <b>Сеть:</b> ${selectedMethod}\n` +
+    `🏦 <b>Адрес:</b> <code>${address}</code>\n` +
+    `💬 <b>Комментарий:</b> <code>${comment}</code>\n` +
+    `⏳ <b>Статус:</b> На обработке`
+  );
+
+  addrInput.value = "";
+  amtInput.value = "";
+  refreshWithdrawComment();
+  msg.textContent = `Чек #${receiptNo} на ${amount.toFixed(2)} ₽ создан — На обработке!`;
+  msg.classList.add("success");
+});
+
+document.getElementById("copyRefBtn").addEventListener("click", () => {
+  navigator.clipboard.writeText(document.getElementById("refLink").textContent).then(() => showToast("Ссылка скопирована!"));
+});
+
+/* ==========================================================================
+   9. ОҒОЗИ БАРНОМА
+   ========================================================================== */
+renderGpuShop();
+refreshWithdrawComment();
+renderHistory();
+updateDisplay();
+
+if (state.coolingEndTime > Date.now()) {
+  startCoolingTimer();
+} else if (state.isOverheated) {
+  showOverheatUI();
+}
+</script>
+
+</body>
+</html>
