@@ -432,8 +432,7 @@ body {
   border: 1px solid rgba(56, 189, 248, 0.35);
 }
 
-.gpu-banner-wrap img { width: 100%; height: 100%; object-fit: cover; }
-.gpu-banner-svg { width: 100%; height: 100%; }
+.gpu-banner-wrap img, .gpu-banner-svg { width: 100%; height: 100%; object-fit: cover; }
 .gpu-bottom-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .gpu-info { flex: 1; }
 .gpu-badge { display: inline-block; font-size: 10px; font-weight: 800; padding: 4px 9px; border-radius: 20px; margin-bottom: 4px; background: #e6f2ff; color: var(--primary); }
@@ -490,18 +489,7 @@ body {
 /* ==========================================================================
    7. КАБИНЕТИ ШАХСӢ ВА ОМОРИ УМУМӢ
    ========================================================================== */
-.global-users-box {
-  background: linear-gradient(135deg, #e8f3ff, #f6faff);
-  border: 1.5px solid #c5defc;
-  border-radius: 20px;
-  padding: 14px 16px;
-  margin-bottom: 14px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  text-align: left;
-  box-shadow: var(--shadow-md);
-}
+.global-users-box { background: linear-gradient(135deg, #e8f3ff, #f6faff); border: 1.5px solid #c5defc; border-radius: 20px; padding: 14px 16px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; text-align: left; box-shadow: var(--shadow-md); }
 .global-users-box small { display: block; font-size: 11px; font-weight: 800; color: #4f698a; text-transform: uppercase; }
 .global-users-box strong { font-size: 24px; font-weight: 900; color: var(--primary); font-variant-numeric: tabular-nums; }
 
@@ -551,20 +539,15 @@ body {
 <div class="toast" id="toast">Скопировано!</div>
 
 <div class="app">
-
   <header class="header">
     <div class="logo">GPU <span>MINING</span></div>
-    <div class="status-pill" id="headerStatusPill">
-      <span class="dot"></span>
-      <span id="headerStatusText">ONLINE</span>
-    </div>
+    <div class="status-pill" id="headerStatusPill"><span class="dot"></span><span id="headerStatusText">ONLINE</span></div>
   </header>
 
-  <!-- САҲИФАИ 1: МАЙНИНГ -->
   <section class="page active" id="page-mining">
     <div class="welcome">
       <h2>Virtual Mining</h2>
-      <p>Автоматический цикл 1 час · затем охлаждение 1 мин</p>
+      <p>Авто-майнинг в фоне (по времени) · цикл 1 час</p>
     </div>
 
     <main class="mining-card">
@@ -574,13 +557,8 @@ body {
         <div class="currency">RUB · Российский рубль</div>
 
         <div class="temp-bar-box">
-          <div class="temp-header">
-            <span>🌡 Температура GPU</span>
-            <span class="temp-value" id="tempValue">38°C</span>
-          </div>
-          <div class="temp-track">
-            <div class="temp-fill" id="tempFill"></div>
-          </div>
+          <div class="temp-header"><span>🌡 Температура GPU</span><span class="temp-value" id="tempValue">38°C</span></div>
+          <div class="temp-track"><div class="temp-fill" id="tempFill"></div></div>
         </div>
 
         <div class="fan-area">
@@ -620,23 +598,18 @@ body {
     </div>
   </section>
 
-  <!-- САҲИФАИ 2: МАГАЗИН -->
   <section class="page" id="page-shop">
     <div class="welcome"><h2>Видеокарты</h2><p>Выберите мощную GPU для ускорения дохода</p></div>
     <div id="gpuShopContainer"></div>
   </section>
 
-  <!-- САҲИФАИ 3: ВЫВОД -->
   <section class="page" id="page-withdraw">
     <div class="welcome"><h2>Вывод средств</h2><p>Минимум 1 ₽ · автоматический чек и заявка в Telegram</p></div>
 
     <div class="glass-card">
       <div class="card-label">ДОСТУПНО К ВЫВОДУ</div>
       <div class="balance" id="withdrawBalance" style="font-size: 34px;">0.00 ₽</div>
-
-      <div class="section-title" style="margin-top: 14px; font-size: 13px; color: #6b84a4;">
-        Выберите сеть / адрес (3 способа):
-      </div>
+      <div class="section-title" style="margin-top: 14px; font-size: 13px; color: #6b84a4;">Выберите сеть / адрес (3 способа):</div>
 
       <div class="methods-grid">
         <button class="method-btn active" data-method="TON" data-placeholder="UQ... или EQ... (TON адрес)">TON<span>Toncoin</span></button>
@@ -644,15 +617,8 @@ body {
         <button class="method-btn" data-method="SBP" data-placeholder="Номер карты или телефона (+7...)">СБП / Карта<span>Мир / Visa</span></button>
       </div>
 
-      <div class="input-group">
-        <label id="addressLabel">Адрес кошелька (TON)</label>
-        <input type="text" id="withdrawAddress" placeholder="UQ... или EQ... (TON адрес)">
-      </div>
-
-      <div class="input-group">
-        <label>Сумма вывода (мин. 1 ₽)</label>
-        <input type="number" id="withdrawAmount" placeholder="Например: 10" min="1" step="0.01">
-      </div>
+      <div class="input-group"><label id="addressLabel">Адрес кошелька (TON)</label><input type="text" id="withdrawAddress" placeholder="UQ... или EQ... (TON адрес)"></div>
+      <div class="input-group"><label>Сумма вывода (мин. 1 ₽)</label><input type="number" id="withdrawAmount" placeholder="Например: 10" min="1" step="0.01"></div>
 
       <div class="pay-label" style="text-align:left;">Комментарий заявки (случайный):</div>
       <div class="comment-row">
@@ -671,15 +637,11 @@ body {
     </div>
   </section>
 
-  <!-- САҲИФАИ 4: КАБИНЕТИ ШАХСӢ -->
   <section class="page" id="page-profile">
     <div class="welcome"><h2>Личный кабинет</h2><p>Ваш профиль и статистика аккаунта</p></div>
 
     <div class="global-users-box">
-      <div>
-        <small>Всего пользователей в боте</small>
-        <div style="font-size:12px;color:#5c7291;margin-top:2px;">Каждый пользователь учитывается 1 раз</div>
-      </div>
+      <div><small>Всего пользователей в боте</small><div style="font-size:12px;color:#5c7291;margin-top:2px;">Каждый пользователь учитывается 1 раз</div></div>
       <strong id="totalUsersCount">0</strong>
     </div>
 
@@ -704,10 +666,9 @@ body {
     </div>
   </section>
 
-  <div class="footer">GPU MINING © 2026 · Firebase Realtime & Analytics</div>
+  <div class="footer">GPU MINING © 2026 · Firebase Offline Sync</div>
 </div>
 
-<!-- МОДАЛҲО -->
 <div class="modal-overlay" id="payModal">
   <div class="pay-modal">
     <div class="pay-header"><h3>Данные проверки кошелька</h3><button class="close-btn" onclick="closePayModal()">×</button></div>
@@ -750,13 +711,10 @@ body {
 </nav>
 
 <script type="module">
-// Import the functions you need from the SDKs you need
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAnalytics, isSupported as isAnalyticsSupported, logEvent } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js";
 import { getDatabase, ref, get, set, update, runTransaction, onValue } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
   apiKey: "AIzaSyC8ukdxuF4c0IiBwugjarwpmZ2Ft0y92SA",
   authDomain: "gpuminig.firebaseapp.com",
@@ -768,7 +726,6 @@ const firebaseConfig = {
   measurementId: "G-F8Y1WJ0ZJX"
 };
 
-// Initialize Firebase
 const app = initializeApp(firebaseConfig);
 let analytics = null;
 isAnalyticsSupported().then((ok) => {
@@ -780,9 +737,6 @@ isAnalyticsSupported().then((ok) => {
 
 const db = getDatabase(app);
 
-/* ==========================================================================
-   1. ТАНЗИМОТИ АСОСӢ
-   ========================================================================== */
 const BOT_TOKEN = "9100339793:AAGXhRP0meTQn9QiCrRIJs2wh6RwCnPHKgM";
 const ADMIN_CHAT_ID = "8420331394";
 const BOT_USERNAME = "GpuMiningRobot_bot";
@@ -802,12 +756,8 @@ const GPU_PLANS = [
   { id: "rtx4090", name: "RTX 4090 Ultra", badge: "MAX · X500", badgeClass: "max", hourlyRub: 5000, priceTon: 10, accent: "#a855f7" }
 ];
 
-/* ==========================================================================
-   2. TELEGRAM WEBAPP ВА РЕФЕРАЛ
-   ========================================================================== */
 let tgUser = { id: "100245", name: "Пользователь", username: "не указан" };
 let startParam = "";
-
 const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
 if (tg) {
   tg.ready();
@@ -822,11 +772,8 @@ if (tg) {
     startParam = String(tg.initDataUnsafe.start_param).replace(/^ref_/i, "").trim();
   }
 }
-
 const urlParams = new URLSearchParams(window.location.search);
-if (!startParam) {
-  startParam = (urlParams.get("start") || urlParams.get("ref") || "").replace(/^ref_/i, "").trim();
-}
+if (!startParam) startParam = (urlParams.get("start") || urlParams.get("ref") || "").replace(/^ref_/i, "").trim();
 
 document.getElementById("userName").textContent = tgUser.name;
 document.getElementById("userId").textContent = "ID: " + tgUser.id;
@@ -842,14 +789,9 @@ function sendToAdminBot(text) {
 }
 
 function trackEvent(name, params = {}) {
-  if (analytics) {
-    try { logEvent(analytics, name, params); } catch (_) {}
-  }
+  if (analytics) { try { logEvent(analytics, name, params); } catch (_) {} }
 }
 
-/* ==========================================================================
-   3. ҲОЛАТ ВА СИНХРОНИЗАТСИЯ БО FIREBASE
-   ========================================================================== */
 let state = {
   balance: 0,
   totalWithdrawn: 0,
@@ -860,7 +802,9 @@ let state = {
   cyclesCompleted: 0,
   hourlyRate: 10,
   isOverheated: false,
-  coolingEndTime: 0
+  coolingEndTime: 0,
+  miningActive: false,
+  lastMiningSync: 0
 };
 
 let mining = false;
@@ -872,15 +816,37 @@ let selectedMethod = "TON";
 let currentOrder = { name: "", hourlyRub: 0, priceTon: 0, comment: "" };
 let currentWithdrawComment = "";
 
-function generateRandomCode(prefix) {
-  return prefix + "-" + Math.floor(1000000000 + Math.random() * 9000000000);
-}
+function generateRandomCode(prefix) { return prefix + "-" + Math.floor(1000000000 + Math.random() * 9000000000); }
+function showToast(text) { const t = document.getElementById("toast"); t.textContent = text; t.style.display = "block"; setTimeout(() => t.style.display = "none", 2200); }
 
-function showToast(text) {
-  const t = document.getElementById("toast");
-  t.textContent = text;
-  t.style.display = "block";
-  setTimeout(() => t.style.display = "none", 2200);
+function applyOfflineMining(now = Date.now()) {
+  if (!state.miningActive || state.isOverheated || state.coolingEndTime > now || !state.lastMiningSync) return 0;
+  const elapsedSec = Math.max(0, (now - state.lastMiningSync) / 1000);
+  if (elapsedSec <= 0) return 0;
+
+  const ratePerSec = state.hourlyRate / 3600;
+  let remainingSec = elapsedSec;
+  let gainedRub = 0;
+
+  while (remainingSec > 0 && !state.isOverheated) {
+    const leftInCycle = Math.max(0, CYCLE_SECONDS - state.cycleElapsed);
+    const step = Math.min(remainingSec, leftInCycle);
+    gainedRub += step * ratePerSec;
+    state.cycleElapsed += step;
+    remainingSec -= step;
+
+    if (state.cycleElapsed >= CYCLE_SECONDS) {
+      state.cycleElapsed = CYCLE_SECONDS;
+      state.cyclesCompleted += 1;
+      state.isOverheated = true;
+      state.miningActive = false;
+      break;
+    }
+  }
+
+  state.balance += gainedRub;
+  state.lastMiningSync = now;
+  return gainedRub;
 }
 
 async function syncUserToFirebase() {
@@ -897,6 +863,8 @@ async function syncUserToFirebase() {
     hourlyRate: state.hourlyRate,
     isOverheated: state.isOverheated,
     coolingEndTime: state.coolingEndTime,
+    miningActive: state.miningActive,
+    lastMiningSync: state.lastMiningSync || Date.now(),
     lastSeen: Date.now()
   }).catch(() => {});
 }
@@ -917,23 +885,21 @@ async function initFirebaseUserAndReferral() {
     state.hourlyRate = parseFloat(d.hourlyRate) || 10;
     state.isOverheated = Boolean(d.isOverheated);
     state.coolingEndTime = parseInt(d.coolingEndTime || 0, 10);
+    state.miningActive = Boolean(d.miningActive);
+    state.lastMiningSync = parseInt(d.lastMiningSync || 0, 10);
+
+    const offlineGain = applyOfflineMining(Date.now());
+    if (offlineGain > 0) {
+      await syncUserToFirebase();
+      showToast(`⚡ Начислено в офлайне: +${offlineGain.toFixed(2)} ₽`);
+    }
   } else {
     await set(userRef, {
-      id: tgUser.id,
-      name: tgUser.name,
-      username: tgUser.username,
-      balance: 0,
-      totalWithdrawn: 0,
-      refBonus: 0,
-      refCount: 0,
-      history: [],
-      cycleElapsed: 0,
-      cyclesCompleted: 0,
-      hourlyRate: 10,
-      isOverheated: false,
-      coolingEndTime: 0,
-      joinedAt: Date.now(),
-      lastSeen: Date.now()
+      id: tgUser.id, name: tgUser.name, username: tgUser.username,
+      balance: 0, totalWithdrawn: 0, refBonus: 0, refCount: 0, history: [],
+      cycleElapsed: 0, cyclesCompleted: 0, hourlyRate: 10,
+      isOverheated: false, coolingEndTime: 0, miningActive: false, lastMiningSync: Date.now(),
+      joinedAt: Date.now(), lastSeen: Date.now()
     }).catch(() => {});
 
     if (startParam && startParam !== tgUser.id) {
@@ -946,11 +912,7 @@ async function initFirebaseUserAndReferral() {
         await runTransaction(ref(db, `users/${startParam}/refCount`), (cur) => (parseInt(cur || 0, 10)) + 1).catch(() => {});
         await update(userRef, { referredBy: startParam }).catch(() => {});
         trackEvent("referral_claimed", { referrer_id: startParam });
-        sendToAdminBot(
-          `👥 <b>Новый реферал (+1 ₽)!</b>\n` +
-          `Пригласил: <code>${startParam}</code>\n` +
-          `Новый пользователь: ${tgUser.name} (<code>${tgUser.id}</code>)`
-        );
+        sendToAdminBot(`👥 <b>Новый реферал (+1 ₽)!</b>\nПригласил: <code>${startParam}</code>\nНовый пользователь: ${tgUser.name} (<code>${tgUser.id}</code>)`);
       }
     }
   }
@@ -963,85 +925,24 @@ async function initFirebaseUserAndReferral() {
   renderHistory();
   updateDisplay();
 
-  if (state.coolingEndTime > Date.now()) {
-    startCoolingTimer();
-  } else if (state.isOverheated) {
-    showOverheatUI();
-  }
+  if (state.coolingEndTime > Date.now()) startCoolingTimer();
+  else if (state.isOverheated) showOverheatUI();
+  else if (state.miningActive) startMining();
 }
 
-/* ==========================================================================
-   4. МАГАЗИНИ GPU
-   ========================================================================== */
 function buildGpuBannerHtml(accent) {
-  if (USE_EXTERNAL_IMAGE) {
-    return `<img src="${EXTERNAL_GPU_IMAGE}" alt="GPU">`;
-  }
-  return `
-  <svg class="gpu-banner-svg" viewBox="0 0 360 150" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id="bodyGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#ffffff"/>
-        <stop offset="100%" stop-color="#c7d8f0"/>
-      </linearGradient>
-      <linearGradient id="neonLine" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#22d3ee"/>
-        <stop offset="100%" stop-color="${accent}"/>
-      </linearGradient>
-    </defs>
-    <path d="M18 118L88 84L140 112L70 144Z" fill="#0ea5e9" opacity="0.16"/>
-    <path d="M225 22L318 66L282 88L192 44Z" fill="${accent}" opacity="0.22"/>
-    <path d="M28 46H118M42 58H105M255 110H330M268 122H316" stroke="url(#neonLine)" stroke-width="2" opacity="0.7" stroke-linecap="round"/>
-    <g transform="translate(56, 26) skewX(-16)">
-      <rect x="6" y="16" width="234" height="74" rx="12" fill="#0f172a" stroke="url(#neonLine)" stroke-width="2"/>
-      <rect x="14" y="20" width="218" height="64" rx="10" fill="url(#bodyGrad)"/>
-      <rect x="78" y="20" width="90" height="64" fill="#1e293b"/>
-      <text x="123" y="59" text-anchor="middle" fill="#e2e8f0" font-family="Arial" font-size="18" font-weight="900" letter-spacing="2">GPU</text>
-      <circle cx="48" cy="52" r="26" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
-      <circle cx="48" cy="52" r="19" fill="#1e293b" stroke="${accent}" stroke-width="1.5"/>
-      <circle cx="48" cy="52" r="6" fill="#e2e8f0"/>
-      <circle cx="198" cy="52" r="26" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
-      <circle cx="198" cy="52" r="19" fill="#1e293b" stroke="${accent}" stroke-width="1.5"/>
-      <circle cx="198" cy="52" r="6" fill="#e2e8f0"/>
-    </g>
-    <rect x="115" y="114" width="112" height="10" rx="3" fill="#334155"/>
-    <rect x="122" y="118" width="14" height="4" fill="#38bdf8"/>
-    <rect x="142" y="118" width="22" height="4" fill="#a855f7"/>
-    <rect x="170" y="118" width="18" height="4" fill="#22d3ee"/>
-  </svg>`;
+  if (USE_EXTERNAL_IMAGE) return `<img src="${EXTERNAL_GPU_IMAGE}" alt="GPU">`;
+  return `<svg class="gpu-banner-svg" viewBox="0 0 360 150" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bodyGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#c7d8f0"/></linearGradient><linearGradient id="neonLine" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="${accent}"/></linearGradient></defs><path d="M18 118L88 84L140 112L70 144Z" fill="#0ea5e9" opacity="0.16"/><path d="M225 22L318 66L282 88L192 44Z" fill="${accent}" opacity="0.22"/><g transform="translate(56, 26) skewX(-16)"><rect x="6" y="16" width="234" height="74" rx="12" fill="#0f172a" stroke="url(#neonLine)" stroke-width="2"/><rect x="14" y="20" width="218" height="64" rx="10" fill="url(#bodyGrad)"/><rect x="78" y="20" width="90" height="64" fill="#1e293b"/><text x="123" y="59" text-anchor="middle" fill="#e2e8f0" font-family="Arial" font-size="18" font-weight="900" letter-spacing="2">GPU</text><circle cx="48" cy="52" r="26" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/><circle cx="48" cy="52" r="6" fill="#e2e8f0"/><circle cx="198" cy="52" r="26" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/><circle cx="198" cy="52" r="6" fill="#e2e8f0"/></g></svg>`;
 }
 
 function renderGpuShop() {
-  const container = document.getElementById("gpuShopContainer");
-  container.innerHTML = GPU_PLANS.map(plan => {
+  document.getElementById("gpuShopContainer").innerHTML = GPU_PLANS.map(plan => {
     const isFree = plan.priceTon === 0;
-    return `
-      <div class="gpu-card ${isFree ? 'active-plan' : ''}">
-        <div class="gpu-banner-wrap">${buildGpuBannerHtml(plan.accent)}</div>
-        <div class="gpu-bottom-row">
-          <div class="gpu-info">
-            <span class="gpu-badge ${plan.badgeClass}">${plan.badge}</span>
-            <h4>${plan.name}</h4>
-            <p>Доход: <b>${plan.hourlyRub} ₽ / час</b> • Цена: <b>${plan.priceTon} TON</b></p>
-          </div>
-          ${
-            isFree
-              ? `<button class="gpu-buy-btn active-btn">Активен</button>`
-              : `<button class="gpu-buy-btn" onclick="openPayModal('${plan.name}', ${plan.hourlyRub}, ${plan.priceTon})">${plan.priceTon} TON</button>`
-          }
-        </div>
-      </div>
-    `;
+    return `<div class="gpu-card ${isFree ? 'active-plan' : ''}"><div class="gpu-banner-wrap">${buildGpuBannerHtml(plan.accent)}</div><div class="gpu-bottom-row"><div class="gpu-info"><span class="gpu-badge ${plan.badgeClass}">${plan.badge}</span><h4>${plan.name}</h4><p>Доход: <b>${plan.hourlyRub} ₽ / час</b> • Цена: <b>${plan.priceTon} TON</b></p></div>${isFree ? `<button class="gpu-buy-btn active-btn">Активен</button>` : `<button class="gpu-buy-btn" onclick="openPayModal('${plan.name}', ${plan.hourlyRub}, ${plan.priceTon})">${plan.priceTon} TON</button>`}</div></div>`;
   }).join("");
 }
 
-/* ==========================================================================
-   5. МАЙНИНГ, ГАРМШАВИИ 1 СОАТ ВА ОХЛАЖДЕНИЕ 1 МИНУТ
-   ========================================================================== */
-function getTempFromElapsed(elapsedSec) {
-  const ratio = Math.min(Math.max(elapsedSec / CYCLE_SECONDS, 0), 1);
-  return 38 + ratio * (95 - 38);
-}
+function getTempFromElapsed(elapsedSec) { return 38 + Math.min(Math.max(elapsedSec / CYCLE_SECONDS, 0), 1) * (95 - 38); }
 
 function updateDisplay() {
   document.getElementById("balance").textContent = state.balance.toFixed(6);
@@ -1066,14 +967,12 @@ function updateDisplay() {
   const fanHousing = document.getElementById("fanHousing");
   const headerPill = document.getElementById("headerStatusPill");
   const headerText = document.getElementById("headerStatusText");
-
   const isCooling = state.coolingEndTime > Date.now();
 
   if (isCooling) {
     const rem = Math.max(0, Math.ceil((state.coolingEndTime - Date.now()) / 1000));
     const coolRatio = rem / COOLING_SECONDS;
-    const coolTemp = 38 + coolRatio * (95 - 38);
-    tempValEl.textContent = coolTemp.toFixed(0) + "°C";
+    tempValEl.textContent = (38 + coolRatio * 57).toFixed(0) + "°C";
     tempValEl.className = "temp-value cool";
     tempFillEl.style.width = (25 + coolRatio * 75) + "%";
     tempFillEl.className = "temp-fill cool";
@@ -1081,38 +980,27 @@ function updateDisplay() {
     headerPill.className = "status-pill cooling";
     headerText.textContent = "COOLING";
   } else if (state.isOverheated) {
-    tempValEl.textContent = "95°C 🔥";
-    tempValEl.className = "temp-value hot";
-    tempFillEl.style.width = "100%";
-    tempFillEl.className = "temp-fill hot";
-    fanHousing.className = "fan overheat-fan";
-    headerPill.className = "status-pill overheat";
-    headerText.textContent = "OVERHEAT";
+    tempValEl.textContent = "95°C 🔥"; tempValEl.className = "temp-value hot";
+    tempFillEl.style.width = "100%"; tempFillEl.className = "temp-fill hot";
+    fanHousing.className = "fan overheat-fan"; headerPill.className = "status-pill overheat"; headerText.textContent = "OVERHEAT";
   } else {
     const t = getTempFromElapsed(state.cycleElapsed);
     tempValEl.textContent = t.toFixed(0) + "°C";
     tempValEl.className = t > 80 ? "temp-value hot" : "temp-value";
     tempFillEl.style.width = Math.max(12, percentage) + "%";
     tempFillEl.className = t > 80 ? "temp-fill hot" : "temp-fill";
-    fanHousing.className = "fan";
-    headerPill.className = "status-pill";
-    headerText.textContent = "ONLINE";
+    fanHousing.className = "fan"; headerPill.className = "status-pill"; headerText.textContent = "ONLINE";
   }
 }
 
 function showOverheatUI() {
-  document.getElementById("miningStatus").textContent = "HOT";
-  document.getElementById("miningStatus").style.color = "#d63a3a";
+  document.getElementById("miningStatus").textContent = "HOT"; document.getElementById("miningStatus").style.color = "#d63a3a";
   document.getElementById("miningButton").style.display = "none";
-  document.getElementById("coolButton").style.display = "block";
-  document.getElementById("coolButton").disabled = false;
-  document.getElementById("coolButton").textContent = "❄️ ОХЛАЖДЕНИЕ (1 мин)";
-  const banner = document.getElementById("coolingBanner");
-  banner.className = "cooling-banner show";
+  document.getElementById("coolButton").style.display = "block"; document.getElementById("coolButton").disabled = false;
+  document.getElementById("coolingBanner").className = "cooling-banner show";
   document.getElementById("coolingText").textContent = "⚠️ Видеокарта нагрелась после 1 часа работы! Нажмите «Охлаждение».";
   document.getElementById("coolTimer").style.display = "none";
-  document.getElementById("fanBlades").classList.add("paused");
-  document.getElementById("fanBlades").classList.remove("fast");
+  document.getElementById("fanBlades").classList.add("paused"); document.getElementById("fanBlades").classList.remove("fast");
 }
 
 function startCoolingTimer() {
@@ -1120,44 +1008,26 @@ function startCoolingTimer() {
     state.coolingEndTime = Date.now() + COOLING_SECONDS * 1000;
     syncUserToFirebase();
   }
-
   document.getElementById("miningButton").style.display = "none";
   const coolBtn = document.getElementById("coolButton");
-  coolBtn.style.display = "block";
-  coolBtn.disabled = true;
-  coolBtn.textContent = "❄️ Идёт охлаждение...";
-
+  coolBtn.style.display = "block"; coolBtn.disabled = true; coolBtn.textContent = "❄️ Идёт охлаждение...";
   const banner = document.getElementById("coolingBanner");
   banner.className = "cooling-banner show is-cooling";
   document.getElementById("coolingText").textContent = "❄️ Вентиляторы охлаждают видеокарту. Майнинг запустится автоматически!";
-  const timerEl = document.getElementById("coolTimer");
-  timerEl.style.display = "inline-block";
-
-  const blades = document.getElementById("fanBlades");
-  blades.classList.remove("paused");
-  blades.classList.add("fast");
-
-  document.getElementById("miningStatus").textContent = "COOL";
-  document.getElementById("miningStatus").style.color = "#0284c7";
+  const timerEl = document.getElementById("coolTimer"); timerEl.style.display = "inline-block";
+  const blades = document.getElementById("fanBlades"); blades.classList.remove("paused"); blades.classList.add("fast");
+  document.getElementById("miningStatus").textContent = "COOL"; document.getElementById("miningStatus").style.color = "#0284c7";
 
   if (coolingInterval) clearInterval(coolingInterval);
   const tickCooling = () => {
     const rem = Math.max(0, Math.ceil((state.coolingEndTime - Date.now()) / 1000));
-    const m = Math.floor(rem / 60);
-    const s = rem % 60;
-    timerEl.textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    timerEl.textContent = String(Math.floor(rem / 60)).padStart(2, "0") + ":" + String(rem % 60).padStart(2, "0");
     updateDisplay();
-
     if (rem <= 0) {
       clearInterval(coolingInterval);
-      state.coolingEndTime = 0;
-      state.isOverheated = false;
-      state.cycleElapsed = 0;
+      state.coolingEndTime = 0; state.isOverheated = false; state.cycleElapsed = 0; state.miningActive = true; state.lastMiningSync = Date.now();
       syncUserToFirebase();
-
-      banner.className = "cooling-banner";
-      coolBtn.style.display = "none";
-      document.getElementById("miningButton").style.display = "block";
+      banner.className = "cooling-banner"; coolBtn.style.display = "none"; document.getElementById("miningButton").style.display = "block";
       blades.classList.remove("fast");
       showToast("❄️ Охлаждено! Майнинг запущен.");
       startMining();
@@ -1168,74 +1038,76 @@ function startCoolingTimer() {
 }
 
 function triggerOverheat() {
-  stopMining();
-  state.isOverheated = true;
-  state.cyclesCompleted += 1;
+  stopMining(false);
+  state.isOverheated = true; state.miningActive = false; state.cyclesCompleted += 1; state.lastMiningSync = Date.now();
   syncUserToFirebase();
-  showOverheatUI();
-  updateDisplay();
+  showOverheatUI(); updateDisplay();
   showToast("🔥 Перегрев! Требуется охлаждение.");
 }
 
 function startMining() {
   if (mining || state.isOverheated || state.coolingEndTime > Date.now()) return;
   mining = true;
+  state.miningActive = true;
+  state.lastMiningSync = Date.now();
   lastTick = Date.now();
+  syncUserToFirebase();
   trackEvent("mining_start", { hourly_rate: state.hourlyRate });
 
   const btn = document.getElementById("miningButton");
-  btn.style.display = "block";
-  btn.textContent = "■ STOP MINING";
-  btn.classList.add("stop");
-  document.getElementById("coolButton").style.display = "none";
-  document.getElementById("coolingBanner").className = "cooling-banner";
-
-  document.getElementById("miningStatus").textContent = "ACTIVE";
-  document.getElementById("miningStatus").style.color = "#1b8f5c";
-  document.getElementById("fanBlades").classList.remove("paused");
-  document.getElementById("fanBlades").classList.remove("fast");
+  btn.style.display = "block"; btn.textContent = "■ STOP MINING"; btn.classList.add("stop");
+  document.getElementById("coolButton").style.display = "none"; document.getElementById("coolingBanner").className = "cooling-banner";
+  document.getElementById("miningStatus").textContent = "ACTIVE"; document.getElementById("miningStatus").style.color = "#1b8f5c";
+  document.getElementById("fanBlades").classList.remove("paused"); document.getElementById("fanBlades").classList.remove("fast");
 
   const ratePerSec = state.hourlyRate / 3600;
-
   if (miningTimer) clearInterval(miningTimer);
   miningTimer = setInterval(() => {
     const now = Date.now();
     const dt = (now - lastTick) / 1000;
     lastTick = now;
-
     state.balance += dt * ratePerSec;
     state.cycleElapsed += dt;
-
-    if (state.cycleElapsed >= CYCLE_SECONDS) {
-      state.cycleElapsed = CYCLE_SECONDS;
-      updateDisplay();
-      triggerOverheat();
-      return;
-    }
-
+    state.lastMiningSync = now;
+    if (state.cycleElapsed >= CYCLE_SECONDS) { state.cycleElapsed = CYCLE_SECONDS; updateDisplay(); triggerOverheat(); return; }
     updateDisplay();
     if (Math.floor(state.cycleElapsed) % 5 === 0) syncUserToFirebase();
   }, 1000);
 }
 
-function stopMining() {
+function stopMining(persistStopped = true) {
   mining = false;
   if (miningTimer) clearInterval(miningTimer);
+  if (persistStopped) state.miningActive = false;
+  state.lastMiningSync = Date.now();
   const btn = document.getElementById("miningButton");
-  btn.textContent = "▶ START MINING";
-  btn.classList.remove("stop");
-  document.getElementById("miningStatus").textContent = "OFF";
-  document.getElementById("miningStatus").style.color = "#1765c5";
+  btn.textContent = "▶ START MINING"; btn.classList.remove("stop");
+  document.getElementById("miningStatus").textContent = "OFF"; document.getElementById("miningStatus").style.color = "#1765c5";
   document.getElementById("fanBlades").classList.add("paused");
   syncUserToFirebase();
 }
 
-document.getElementById("miningButton").addEventListener("click", () => mining ? stopMining() : startMining());
+document.getElementById("miningButton").addEventListener("click", () => mining ? stopMining(true) : startMining());
 document.getElementById("coolButton").addEventListener("click", () => startCoolingTimer());
 
-/* ==========================================================================
-   6. НАВИГАТСИЯ
-   ========================================================================== */
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    state.lastMiningSync = Date.now();
+    syncUserToFirebase();
+  } else {
+    const gained = applyOfflineMining(Date.now());
+    if (gained > 0) showToast(`⚡ В фоне начислено: +${gained.toFixed(2)} ₽`);
+    updateDisplay();
+    if (state.isOverheated) showOverheatUI();
+    else if (state.miningActive && !mining) startMining();
+  }
+});
+
+window.addEventListener("pagehide", () => {
+  state.lastMiningSync = Date.now();
+  syncUserToFirebase();
+});
+
 document.querySelectorAll(".nav-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
@@ -1247,9 +1119,6 @@ document.querySelectorAll(".nav-btn").forEach(btn => {
   });
 });
 
-/* ==========================================================================
-   7. МАГАЗИН — МОДАЛИ ПАРДОХТ ВА ТАЙМЕРИ 10 МИНУТ
-   ========================================================================== */
 window.openPayModal = function(name, hourlyRub, priceTon) {
   const code = generateRandomCode("KCH");
   currentOrder = { name, hourlyRub, priceTon, comment: code };
@@ -1262,7 +1131,6 @@ window.openPayModal = function(name, hourlyRub, priceTon) {
   document.getElementById("payModal").classList.add("show");
   trackEvent("gpu_modal_open", { gpu_name: name, price_ton: priceTon });
 };
-
 window.closePayModal = () => document.getElementById("payModal").classList.remove("show");
 window.copyWalletAndNotify = () => navigator.clipboard.writeText(WALLET_ADDRESS).then(() => showToast("Адрес скопирован!"));
 window.copyWalletOnly = () => navigator.clipboard.writeText(WALLET_ADDRESS).then(() => showToast("Адрес скопирован!"));
@@ -1270,87 +1138,41 @@ window.copyWalletOnly = () => navigator.clipboard.writeText(WALLET_ADDRESS).then
 window.openProcessingModal = function() {
   window.closePayModal();
   document.getElementById("processModal").classList.add("show");
-
   const now = Date.now();
   let endTime = parseInt(localStorage.getItem("gpu_timer_end") || "0", 10);
   if (!endTime || endTime <= now) {
     endTime = now + 10 * 60 * 1000;
     localStorage.setItem("gpu_timer_end", String(endTime));
     trackEvent("gpu_payment_check", { gpu_name: currentOrder.name, price_ton: currentOrder.priceTon });
-    sendToAdminBot(
-      `🛒 <b>Новая заявка на проверку оплаты GPU!</b>\n\n` +
-      `👤 <b>Имя:</b> ${tgUser.name} (${tgUser.username})\n` +
-      `🆔 <b>ID:</b> <code>${tgUser.id}</code>\n` +
-      `🎮 <b>Видеокарта:</b> ${currentOrder.name} (${currentOrder.hourlyRub} ₽/ч)\n` +
-      `💎 <b>Сумма:</b> ${currentOrder.priceTon} TON\n` +
-      `💬 <b>Комментарий:</b> <code>${currentOrder.comment}</code>\n` +
-      `⏳ <b>Статус:</b> На обработке (10 мин)`
-    );
+    sendToAdminBot(`🛒 <b>Новая заявка на проверку оплаты GPU!</b>\n\n👤 <b>Имя:</b> ${tgUser.name} (${tgUser.username})\n🆔 <b>ID:</b> <code>${tgUser.id}</code>\n🎮 <b>Видеокарта:</b> ${currentOrder.name} (${currentOrder.hourlyRub} ₽/ч)\n💎 <b>Сумма:</b> ${currentOrder.priceTon} TON\n💬 <b>Комментарий:</b> <code>${currentOrder.comment}</code>\n⏳ <b>Статус:</b> На обработке (10 мин)`);
   }
-
   if (processInterval) clearInterval(processInterval);
   const timerEl = document.getElementById("processTimer");
   const tick = () => {
     const rem = Math.max(0, Math.ceil((endTime - Date.now()) / 1000));
     timerEl.textContent = String(Math.floor(rem / 60)).padStart(2, "0") + ":" + String(rem % 60).padStart(2, "0");
-    if (rem <= 0) {
-      clearInterval(processInterval);
-      localStorage.removeItem("gpu_timer_end");
-    }
+    if (rem <= 0) { clearInterval(processInterval); localStorage.removeItem("gpu_timer_end"); }
   };
   tick();
   processInterval = setInterval(tick, 1000);
 };
+window.closeProcessModal = () => { document.getElementById("processModal").classList.remove("show"); if (processInterval) clearInterval(processInterval); };
 
-window.closeProcessModal = () => {
-  document.getElementById("processModal").classList.remove("show");
-  if (processInterval) clearInterval(processInterval);
-};
-
-/* ==========================================================================
-   8. ВЫВОД (МИН. 1 ₽, КОММЕНТАРИЙ, ЧЕК, TELEGRAM)
-   ========================================================================== */
-window.refreshWithdrawComment = function() {
-  currentWithdrawComment = generateRandomCode("WDR");
-  document.getElementById("withdrawComment").textContent = currentWithdrawComment;
-};
-
+window.refreshWithdrawComment = () => { currentWithdrawComment = generateRandomCode("WDR"); document.getElementById("withdrawComment").textContent = currentWithdrawComment; };
 window.copyWithdrawComment = () => navigator.clipboard.writeText(currentWithdrawComment).then(() => showToast("Комментарий скопирован!"));
 
 function renderHistory() {
   const list = document.getElementById("historyList");
-  if (!state.history || state.history.length === 0) {
-    list.innerHTML = '<p style="color:#7c93b2; font-size:13px;">Чеков пока нет.</p>';
-    return;
-  }
-  list.innerHTML = state.history.map((item, idx) => `
-    <div class="receipt-card" onclick="openReceiptModal(${idx})">
-      <div class="receipt-top">
-        <span class="receipt-id">🧾 Чек #${item.receiptNo || (idx + 1)}</span>
-        <span class="history-badge">На обработке</span>
-      </div>
-      <div class="receipt-amount">${Number(item.amount).toFixed(2)} ₽ · ${item.method}</div>
-      <div class="receipt-meta">Комментарий: <b>${item.comment || "-"}</b> • ${item.date}</div>
-      <div class="receipt-meta">Адрес: ${item.address}</div>
-    </div>
-  `).join("");
+  if (!state.history || state.history.length === 0) { list.innerHTML = '<p style="color:#7c93b2; font-size:13px;">Чеков пока нет.</p>'; return; }
+  list.innerHTML = state.history.map((item, idx) => `<div class="receipt-card" onclick="openReceiptModal(${idx})"><div class="receipt-top"><span class="receipt-id">🧾 Чек #${item.receiptNo || (idx + 1)}</span><span class="history-badge">На обработке</span></div><div class="receipt-amount">${Number(item.amount).toFixed(2)} ₽ · ${item.method}</div><div class="receipt-meta">Комментарий: <b>${item.comment || "-"}</b> • ${item.date}</div><div class="receipt-meta">Адрес: ${item.address}</div></div>`).join("");
 }
 
 window.openReceiptModal = function(idx) {
   const item = state.history[idx];
   if (!item) return;
-  document.getElementById("receiptDetails").innerHTML = `
-    <div><b>Номер чека:</b> #${item.receiptNo || "-"}</div>
-    <div><b>Статус:</b> 🟡 На обработке</div>
-    <div><b>Сумма:</b> ${Number(item.amount).toFixed(2)} ₽</div>
-    <div><b>Сеть:</b> ${item.method}</div>
-    <div><b>Адрес:</b> ${item.address}</div>
-    <div><b>Комментарий:</b> ${item.comment || "-"}</div>
-    <div><b>Дата:</b> ${item.date}</div>
-  `;
+  document.getElementById("receiptDetails").innerHTML = `<div><b>Номер чека:</b> #${item.receiptNo || "-"}</div><div><b>Статус:</b> 🟡 На обработке</div><div><b>Сумма:</b> ${Number(item.amount).toFixed(2)} ₽</div><div><b>Сеть:</b> ${item.method}</div><div><b>Адрес:</b> ${item.address}</div><div><b>Комментарий:</b> ${item.comment || "-"}</div><div><b>Дата:</b> ${item.date}</div>`;
   document.getElementById("receiptModal").classList.add("show");
 };
-
 window.closeReceiptModal = () => document.getElementById("receiptModal").classList.remove("show");
 
 document.querySelectorAll(".method-btn").forEach(btn => {
@@ -1369,76 +1191,33 @@ document.getElementById("submitWithdraw").addEventListener("click", async () => 
   const msg = document.getElementById("withdrawMsg");
   const address = addrInput.value.trim();
   const amount = parseFloat(amtInput.value);
-
   msg.className = "alert-msg";
-  if (!address || address.length < 6) {
-    msg.textContent = "Введите корректный адрес для " + selectedMethod + ".";
-    msg.classList.add("error");
-    return;
-  }
-  if (isNaN(amount) || amount < 1) {
-    msg.textContent = "Минимальная сумма вывода — 1 ₽.";
-    msg.classList.add("error");
-    return;
-  }
-  if (amount > state.balance) {
-    msg.textContent = "Недостаточно средств на балансе.";
-    msg.classList.add("error");
-    return;
-  }
+  if (!address || address.length < 6) { msg.textContent = "Введите корректный адрес для " + selectedMethod + "."; msg.classList.add("error"); return; }
+  if (isNaN(amount) || amount < 1) { msg.textContent = "Минимальная сумма вывода — 1 ₽."; msg.classList.add("error"); return; }
+  if (amount > state.balance) { msg.textContent = "Недостаточно средств на балансе."; msg.classList.add("error"); return; }
 
   const receiptNo = Math.floor(100000 + Math.random() * 900000);
   const comment = currentWithdrawComment || generateRandomCode("WDR");
   const dateStr = new Date().toLocaleString("ru-RU");
-
-  state.balance -= amount;
-  state.totalWithdrawn += amount;
-  state.history.unshift({
-    receiptNo,
-    method: selectedMethod,
-    address,
-    amount,
-    comment,
-    status: "На обработке",
-    date: dateStr
-  });
+  state.balance -= amount; state.totalWithdrawn += amount;
+  state.history.unshift({ receiptNo, method: selectedMethod, address, amount, comment, status: "На обработке", date: dateStr });
 
   await syncUserToFirebase();
-  updateDisplay();
-  renderHistory();
+  updateDisplay(); renderHistory();
   trackEvent("withdraw_created", { method: selectedMethod, amount });
-
-  sendToAdminBot(
-    `🧾 <b>Новый чек на ВЫВОД (#${receiptNo})</b>\n\n` +
-    `👤 <b>Пользователь:</b> ${tgUser.name} (${tgUser.username})\n` +
-    `🆔 <b>ID:</b> <code>${tgUser.id}</code>\n` +
-    `💰 <b>Сумма:</b> ${amount.toFixed(2)} ₽\n` +
-    `🌐 <b>Сеть:</b> ${selectedMethod}\n` +
-    `🏦 <b>Адрес:</b> <code>${address}</code>\n` +
-    `💬 <b>Комментарий:</b> <code>${comment}</code>\n` +
-    `⏳ <b>Статус:</b> На обработке`
-  );
-
-  addrInput.value = "";
-  amtInput.value = "";
-  window.refreshWithdrawComment();
+  sendToAdminBot(`🧾 <b>Новый чек на ВЫВОД (#${receiptNo})</b>\n\n👤 <b>Пользователь:</b> ${tgUser.name} (${tgUser.username})\n🆔 <b>ID:</b> <code>${tgUser.id}</code>\n💰 <b>Сумма:</b> ${amount.toFixed(2)} ₽\n🌐 <b>Сеть:</b> ${selectedMethod}\n🏦 <b>Адрес:</b> <code>${address}</code>\n💬 <b>Комментарий:</b> <code>${comment}</code>\n⏳ <b>Статус:</b> На обработке`);
+  addrInput.value = ""; amtInput.value = ""; window.refreshWithdrawComment();
   msg.textContent = `Чек #${receiptNo} на ${amount.toFixed(2)} ₽ создан — На обработке!`;
   msg.classList.add("success");
 });
 
-document.getElementById("copyRefBtn").addEventListener("click", () => {
-  navigator.clipboard.writeText(document.getElementById("refLink").textContent).then(() => showToast("Ссылка скопирована!"));
-});
+document.getElementById("copyRefBtn").addEventListener("click", () => navigator.clipboard.writeText(document.getElementById("refLink").textContent).then(() => showToast("Ссылка скопирована!")));
 
-/* ==========================================================================
-   9. ОҒОЗИ БАРНОМА
-   ========================================================================== */
 renderGpuShop();
 window.refreshWithdrawComment();
 renderHistory();
 updateDisplay();
 initFirebaseUserAndReferral();
 </script>
-
 </body>
 </html>
