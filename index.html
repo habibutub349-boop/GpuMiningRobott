@@ -217,7 +217,6 @@ body {
   color: #7c96b8;
 }
 
-/* Баннери ҳарорат ва Охлаждение */
 .temp-bar-box {
   margin: 14px 0 6px;
   background: #f1f7ff;
@@ -242,13 +241,8 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-.temp-value.hot {
-  color: #d63a3a;
-}
-
-.temp-value.cool {
-  color: #0284c7;
-}
+.temp-value.hot { color: #d63a3a; }
+.temp-value.cool { color: #0284c7; }
 
 .temp-track {
   height: 8px;
@@ -265,15 +259,9 @@ body {
   transition: width 0.5s ease, background 0.5s ease;
 }
 
-.temp-fill.hot {
-  background: linear-gradient(90deg, #f59e0b, #ef4444);
-}
+.temp-fill.hot { background: linear-gradient(90deg, #f59e0b, #ef4444); }
+.temp-fill.cool { background: linear-gradient(90deg, #67e8f9, #0284c7); }
 
-.temp-fill.cool {
-  background: linear-gradient(90deg, #67e8f9, #0284c7);
-}
-
-/* Вентилятори асосии видеокарта */
 .fan-area {
   height: 186px;
   display: flex;
@@ -297,15 +285,8 @@ body {
   transition: box-shadow 0.4s ease;
 }
 
-.fan.overheat-fan {
-  animation: glowRed 0.9s infinite alternate;
-  border-color: #ffe4e6;
-}
-
-.fan.cooling-fan {
-  animation: glowCyan 0.8s infinite alternate;
-  border-color: #e0f2fe;
-}
+.fan.overheat-fan { animation: glowRed 0.9s infinite alternate; border-color: #ffe4e6; }
+.fan.cooling-fan { animation: glowCyan 0.8s infinite alternate; border-color: #e0f2fe; }
 
 .fan-blades {
   width: 120px;
@@ -314,13 +295,8 @@ body {
   animation: spin 1.15s linear infinite;
 }
 
-.fan-blades.paused {
-  animation-play-state: paused;
-}
-
-.fan-blades.fast {
-  animation-duration: 0.45s;
-}
+.fan-blades.paused { animation-play-state: paused; }
+.fan-blades.fast { animation-duration: 0.45s; }
 
 .blade {
   position: absolute;
@@ -350,24 +326,10 @@ body {
   box-shadow: 0 2px 12px #5c9fe7;
 }
 
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
-@keyframes glowBlue {
-  from { box-shadow: 0 8px 25px #b7dcff; }
-  to { box-shadow: 0 8px 45px #65b0ff; }
-}
-
-@keyframes glowRed {
-  from { box-shadow: 0 8px 25px rgba(239, 68, 68, 0.35); }
-  to { box-shadow: 0 8px 48px rgba(239, 68, 68, 0.72); }
-}
-
-@keyframes glowCyan {
-  from { box-shadow: 0 8px 25px rgba(14, 165, 233, 0.4); }
-  to { box-shadow: 0 8px 48px rgba(56, 189, 248, 0.85); }
-}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes glowBlue { from { box-shadow: 0 8px 25px #b7dcff; } to { box-shadow: 0 8px 45px #65b0ff; } }
+@keyframes glowRed { from { box-shadow: 0 8px 25px rgba(239, 68, 68, 0.35); } to { box-shadow: 0 8px 48px rgba(239, 68, 68, 0.72); } }
+@keyframes glowCyan { from { box-shadow: 0 8px 25px rgba(14, 165, 233, 0.4); } to { box-shadow: 0 8px 48px rgba(56, 189, 248, 0.85); } }
 
 .cooling-banner {
   display: none;
@@ -382,15 +344,8 @@ body {
   line-height: 1.4;
 }
 
-.cooling-banner.show {
-  display: block;
-}
-
-.cooling-banner.is-cooling {
-  background: #e0f2fe;
-  border-color: #bae6fd;
-  color: #0369a1;
-}
+.cooling-banner.show { display: block; }
+.cooling-banner.is-cooling { background: #e0f2fe; border-color: #bae6fd; color: #0369a1; }
 
 .cool-timer {
   display: inline-block;
@@ -411,52 +366,14 @@ body {
   margin-top: 12px;
 }
 
-.info-item {
-  text-align: center;
-}
+.info-item { text-align: center; }
+.info-item small { color: #7c93b2; font-size: 11px; font-weight: 700; display: block; margin-bottom: 5px; }
+.info-item strong { font-size: 14px; font-weight: 800; color: var(--primary); }
 
-.info-item small {
-  color: #7c93b2;
-  font-size: 11px;
-  font-weight: 700;
-  display: block;
-  margin-bottom: 5px;
-}
-
-.info-item strong {
-  font-size: 14px;
-  font-weight: 800;
-  color: var(--primary);
-}
-
-.progress-box {
-  margin-top: 16px;
-  text-align: left;
-}
-
-.progress-header {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12px;
-  font-weight: 700;
-  margin-bottom: 7px;
-  color: #6b84a4;
-}
-
-.progress {
-  height: 10px;
-  background: #e6f0fc;
-  border-radius: 20px;
-  overflow: hidden;
-}
-
-.progress-fill {
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(90deg, #72bdff, #1768d2);
-  border-radius: 20px;
-  transition: width 1s linear;
-}
+.progress-box { margin-top: 16px; text-align: left; }
+.progress-header { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 7px; color: #6b84a4; }
+.progress { height: 10px; background: #e6f0fc; border-radius: 20px; overflow: hidden; }
+.progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #72bdff, #1768d2); border-radius: 20px; transition: width 1s linear; }
 
 .mining-button {
   width: 100%;
@@ -473,61 +390,19 @@ body {
   transition: 0.2s;
 }
 
-.mining-button:active {
-  transform: scale(0.97);
-}
+.mining-button:active { transform: scale(0.97); }
+.mining-button.stop { background: linear-gradient(110deg, #91a9c7, #647e9f); }
+.mining-button.cool-btn { background: linear-gradient(110deg, #38bdf8, #0284c7); box-shadow: 0 7px 20px rgba(14, 165, 233, 0.35); }
+.mining-button:disabled { opacity: 0.65; cursor: not-allowed; }
 
-.mining-button.stop {
-  background: linear-gradient(110deg, #91a9c7, #647e9f);
-}
-
-.mining-button.cool-btn {
-  background: linear-gradient(110deg, #38bdf8, #0284c7);
-  box-shadow: 0 7px 20px rgba(14, 165, 233, 0.35);
-}
-
-.mining-button:disabled {
-  opacity: 0.65;
-  cursor: not-allowed;
-}
-
-.section-title {
-  margin: 20px 2px 12px;
-  font-size: 17px;
-  font-weight: 800;
-  text-align: left;
-}
-
-.stats {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.stat-card {
-  padding: 16px;
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.90);
-  border: 1px solid #e1edfb;
-  box-shadow: 0 5px 20px rgba(77, 133, 190, 0.06);
-  text-align: left;
-}
-
-.stat-card span {
-  color: #7c93b2;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.stat-card h3 {
-  color: var(--primary);
-  margin-top: 6px;
-  font-size: 20px;
-  font-weight: 800;
-}
+.section-title { margin: 20px 2px 12px; font-size: 17px; font-weight: 800; text-align: left; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.stat-card { padding: 16px; border-radius: 20px; background: rgba(255, 255, 255, 0.90); border: 1px solid #e1edfb; box-shadow: 0 5px 20px rgba(77, 133, 190, 0.06); text-align: left; }
+.stat-card span { color: #7c93b2; font-size: 12px; font-weight: 600; }
+.stat-card h3 { color: var(--primary); margin-top: 6px; font-size: 20px; font-weight: 800; }
 
 /* ==========================================================================
-   5. МАГАЗИН ВИДЕОКАРТ (БО ТАСВИРИ GPU МИСЛИ РАСМИ ФИРИСТОДААТ)
+   5. МАГАЗИН ВИДЕОКАРТ
    ========================================================================== */
 .gpu-card {
   background: rgba(255, 255, 255, 0.94);
@@ -542,10 +417,7 @@ body {
   text-align: left;
 }
 
-.gpu-card.active-plan {
-  border: 2px solid #22c985;
-  background: linear-gradient(135deg, #ffffff, #f2fcf7);
-}
+.gpu-card.active-plan { border: 2px solid #22c985; background: linear-gradient(135deg, #ffffff, #f2fcf7); }
 
 .gpu-banner-wrap {
   position: relative;
@@ -560,61 +432,15 @@ body {
   border: 1px solid rgba(56, 189, 248, 0.35);
 }
 
-.gpu-banner-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.gpu-banner-svg {
-  width: 100%;
-  height: 100%;
-}
-
-.gpu-bottom-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.gpu-info {
-  flex: 1;
-}
-
-.gpu-badge {
-  display: inline-block;
-  font-size: 10px;
-  font-weight: 800;
-  padding: 4px 9px;
-  border-radius: 20px;
-  margin-bottom: 4px;
-  background: #e6f2ff;
-  color: var(--primary);
-}
-
-.gpu-badge.free {
-  background: var(--success-bg);
-  color: var(--success);
-}
-
-.gpu-badge.max {
-  background: #fef3c7;
-  color: #b45309;
-}
-
-.gpu-info h4 {
-  font-size: 17px;
-  font-weight: 800;
-  color: var(--text-main);
-  margin-bottom: 2px;
-}
-
-.gpu-info p {
-  font-size: 13px;
-  font-weight: 600;
-  color: #5c7291;
-}
+.gpu-banner-wrap img { width: 100%; height: 100%; object-fit: cover; }
+.gpu-banner-svg { width: 100%; height: 100%; }
+.gpu-bottom-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.gpu-info { flex: 1; }
+.gpu-badge { display: inline-block; font-size: 10px; font-weight: 800; padding: 4px 9px; border-radius: 20px; margin-bottom: 4px; background: #e6f2ff; color: var(--primary); }
+.gpu-badge.free { background: var(--success-bg); color: var(--success); }
+.gpu-badge.max { background: #fef3c7; color: #b45309; }
+.gpu-info h4 { font-size: 17px; font-weight: 800; color: var(--text-main); margin-bottom: 2px; }
+.gpu-info p { font-size: 13px; font-weight: 600; color: #5c7291; }
 
 .gpu-buy-btn {
   border: none;
@@ -629,483 +455,94 @@ body {
   box-shadow: 0 5px 14px rgba(23, 100, 201, 0.28);
 }
 
-.gpu-buy-btn.active-btn {
-  background: #20a36a;
-  box-shadow: none;
-  cursor: default;
-}
+.gpu-buy-btn.active-btn { background: #20a36a; box-shadow: none; cursor: default; }
 
 /* ==========================================================================
    6. ВЫВОД ВА ЧЕКҲО
    ========================================================================== */
-.methods-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-bottom: 18px;
-}
+.methods-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
+.method-btn { border: 1.5px solid var(--border-soft); background: #f5f9ff; border-radius: 14px; padding: 12px 6px; cursor: pointer; color: #365378; font-weight: 800; font-size: 13px; transition: 0.2s; }
+.method-btn span { display: block; font-size: 11px; font-weight: 600; color: #7b93b2; margin-top: 3px; }
+.method-btn.active { background: linear-gradient(135deg, #4aabff, #1764c9); color: #ffffff; border-color: transparent; box-shadow: 0 5px 15px rgba(23, 100, 201, 0.25); }
+.method-btn.active span { color: #dceaff; }
 
-.method-btn {
-  border: 1.5px solid var(--border-soft);
-  background: #f5f9ff;
-  border-radius: 14px;
-  padding: 12px 6px;
-  cursor: pointer;
-  color: #365378;
-  font-weight: 800;
-  font-size: 13px;
-  transition: 0.2s;
-}
+.input-group { text-align: left; margin-bottom: 14px; }
+.input-group label { display: block; font-size: 13px; color: #4f698a; margin-bottom: 6px; font-weight: 700; }
+.input-group input { width: 100%; padding: 14px; border-radius: 14px; border: 1.5px solid var(--border-soft); background: #f7fbff; color: var(--text-main); font-size: 15px; font-weight: 600; outline: none; }
+.input-group input:focus { border-color: var(--primary-light); background: #ffffff; }
 
-.method-btn span {
-  display: block;
-  font-size: 11px;
-  font-weight: 600;
-  color: #7b93b2;
-  margin-top: 3px;
-}
+.comment-row { display: flex; align-items: center; gap: 6px; background: #f1f7ff; border: 1.5px solid var(--border-soft); border-radius: 14px; padding: 10px 12px; margin-bottom: 14px; text-align: left; }
+.comment-row code { flex: 1; font-size: 14px; font-weight: 800; color: var(--primary); letter-spacing: 0.4px; }
+.mini-btn { border: none; border-radius: 10px; padding: 7px 10px; font-size: 11px; font-weight: 800; color: var(--primary); background: #dceaff; cursor: pointer; }
 
-.method-btn.active {
-  background: linear-gradient(135deg, #4aabff, #1764c9);
-  color: #ffffff;
-  border-color: transparent;
-  box-shadow: 0 5px 15px rgba(23, 100, 201, 0.25);
-}
+.alert-msg { font-size: 13px; font-weight: 700; margin-top: 12px; padding: 11px 12px; border-radius: 12px; display: none; }
+.alert-msg.error { display: block; background: var(--danger-bg); color: var(--danger); }
+.alert-msg.success { display: block; background: var(--success-bg); color: var(--success); }
 
-.method-btn.active span {
-  color: #dceaff;
-}
-
-.input-group {
-  text-align: left;
-  margin-bottom: 14px;
-}
-
-.input-group label {
-  display: block;
-  font-size: 13px;
-  color: #4f698a;
-  margin-bottom: 6px;
-  font-weight: 700;
-}
-
-.input-group input {
-  width: 100%;
-  padding: 14px;
-  border-radius: 14px;
-  border: 1.5px solid var(--border-soft);
-  background: #f7fbff;
-  color: var(--text-main);
-  font-size: 15px;
-  font-weight: 600;
-  outline: none;
-}
-
-.input-group input:focus {
-  border-color: var(--primary-light);
-  background: #ffffff;
-}
-
-.comment-row {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: #f1f7ff;
-  border: 1.5px solid var(--border-soft);
-  border-radius: 14px;
-  padding: 10px 12px;
-  margin-bottom: 14px;
-  text-align: left;
-}
-
-.comment-row code {
-  flex: 1;
-  font-size: 14px;
-  font-weight: 800;
-  color: var(--primary);
-  letter-spacing: 0.4px;
-}
-
-.mini-btn {
-  border: none;
-  border-radius: 10px;
-  padding: 7px 10px;
-  font-size: 11px;
-  font-weight: 800;
-  color: var(--primary);
-  background: #dceaff;
-  cursor: pointer;
-}
-
-.alert-msg {
-  font-size: 13px;
-  font-weight: 700;
-  margin-top: 12px;
-  padding: 11px 12px;
-  border-radius: 12px;
-  display: none;
-}
-
-.alert-msg.error {
-  display: block;
-  background: var(--danger-bg);
-  color: var(--danger);
-}
-
-.alert-msg.success {
-  display: block;
-  background: var(--success-bg);
-  color: var(--success);
-}
-
-.receipt-card {
-  padding: 14px;
-  background: #f4f9ff;
-  border: 1.5px dashed #9fc5f5;
-  border-radius: 16px;
-  margin-top: 10px;
-  text-align: left;
-  cursor: pointer;
-  transition: 0.15s;
-}
-
-.receipt-card:hover {
-  background: #ebf4ff;
-}
-
-.receipt-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 6px;
-}
-
-.receipt-id {
-  font-size: 12px;
-  font-weight: 800;
-  color: #4f698a;
-}
-
-.history-badge {
-  font-size: 11px;
-  background: var(--warn-bg);
-  color: var(--warn);
-  padding: 4px 10px;
-  border-radius: 20px;
-  font-weight: 800;
-}
-
-.receipt-amount {
-  font-size: 17px;
-  font-weight: 900;
-  color: var(--text-main);
-}
-
-.receipt-meta {
-  font-size: 12px;
-  font-weight: 600;
-  color: #6f86a6;
-  margin-top: 3px;
-  word-break: break-all;
-}
+.receipt-card { padding: 14px; background: #f4f9ff; border: 1.5px dashed #9fc5f5; border-radius: 16px; margin-top: 10px; text-align: left; cursor: pointer; transition: 0.15s; }
+.receipt-card:hover { background: #ebf4ff; }
+.receipt-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.receipt-id { font-size: 12px; font-weight: 800; color: #4f698a; }
+.history-badge { font-size: 11px; background: var(--warn-bg); color: var(--warn); padding: 4px 10px; border-radius: 20px; font-weight: 800; }
+.receipt-amount { font-size: 17px; font-weight: 900; color: var(--text-main); }
+.receipt-meta { font-size: 12px; font-weight: 600; color: #6f86a6; margin-top: 3px; word-break: break-all; }
 
 /* ==========================================================================
-   7. КАБИНЕТИ ШАХСӢ
+   7. КАБИНЕТИ ШАХСӢ ВА ОМОРИ УМУМӢ
    ========================================================================== */
-.profile-avatar {
-  width: 76px;
-  height: 76px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #60b5ff, #1764c9);
-  color: #ffffff;
-  font-size: 32px;
-  font-weight: 900;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin: 0 auto 12px;
-  box-shadow: 0 8px 25px rgba(23, 100, 201, 0.25);
-}
-
-.profile-name {
-  font-size: 22px;
-  font-weight: 800;
-  color: var(--text-main);
-}
-
-.profile-id {
-  font-size: 13px;
-  font-weight: 600;
-  color: #7c93b2;
-  margin-top: 4px;
-  margin-bottom: 16px;
-}
-
-.profile-row {
+.global-users-box {
+  background: linear-gradient(135deg, #e8f3ff, #f6faff);
+  border: 1.5px solid #c5defc;
+  border-radius: 20px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
   display: flex;
   justify-content: space-between;
-  padding: 13px 14px;
-  background: #f1f7ff;
-  border-radius: 14px;
-  margin-bottom: 8px;
-  font-size: 14px;
+  align-items: center;
+  text-align: left;
+  box-shadow: var(--shadow-md);
 }
+.global-users-box small { display: block; font-size: 11px; font-weight: 800; color: #4f698a; text-transform: uppercase; }
+.global-users-box strong { font-size: 24px; font-weight: 900; color: var(--primary); font-variant-numeric: tabular-nums; }
 
-.profile-row span {
-  color: #637c9c;
-  font-weight: 600;
-}
-
-.profile-row strong {
-  color: var(--primary);
-  font-weight: 800;
-}
-
-.ref-box {
-  background: #f4f9ff;
-  border: 1.5px dashed #72aef8;
-  border-radius: 14px;
-  padding: 13px;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--primary);
-  word-break: break-all;
-  margin: 10px 0 12px;
-}
-
-.footer {
-  text-align: center;
-  margin-top: 18px;
-  color: #8ea3be;
-  font-size: 12px;
-  font-weight: 600;
-}
+.profile-avatar { width: 76px; height: 76px; border-radius: 50%; background: linear-gradient(135deg, #60b5ff, #1764c9); color: #ffffff; font-size: 32px; font-weight: 900; display: flex; justify-content: center; align-items: center; margin: 0 auto 12px; box-shadow: 0 8px 25px rgba(23, 100, 201, 0.25); }
+.profile-name { font-size: 22px; font-weight: 800; color: var(--text-main); }
+.profile-id { font-size: 13px; font-weight: 600; color: #7c93b2; margin-top: 4px; margin-bottom: 16px; }
+.profile-row { display: flex; justify-content: space-between; padding: 13px 14px; background: #f1f7ff; border-radius: 14px; margin-bottom: 8px; font-size: 14px; }
+.profile-row span { color: #637c9c; font-weight: 600; }
+.profile-row strong { color: var(--primary); font-weight: 800; }
+.ref-box { background: #f4f9ff; border: 1.5px dashed #72aef8; border-radius: 14px; padding: 13px; font-size: 13px; font-weight: 700; color: var(--primary); word-break: break-all; margin: 10px 0 12px; }
+.footer { text-align: center; margin-top: 18px; color: #8ea3be; font-size: 12px; font-weight: 600; }
 
 /* ==========================================================================
    8. МЕНЮИ ПОЁНӢ
    ========================================================================== */
-.bottom-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  max-width: 480px;
-  margin: auto;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(14px);
-  border-top: 1px solid var(--border-soft);
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  padding: 8px 6px 14px;
-  z-index: 100;
-  box-shadow: 0 -8px 25px rgba(65, 132, 209, 0.08);
-}
-
-.nav-btn {
-  border: none;
-  background: transparent;
-  color: #7c93b2;
-  font-size: 11px;
-  font-weight: 800;
-  padding: 7px 2px;
-  border-radius: 13px;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
-  transition: 0.2s;
-}
-
-.nav-btn .icon {
-  font-size: 19px;
-}
-
-.nav-btn.active {
-  color: var(--primary);
-  background: #eef6ff;
-}
+.bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; max-width: 480px; margin: auto; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(14px); border-top: 1px solid var(--border-soft); display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 6px 14px; z-index: 100; box-shadow: 0 -8px 25px rgba(65, 132, 209, 0.08); }
+.nav-btn { border: none; background: transparent; color: #7c93b2; font-size: 11px; font-weight: 800; padding: 7px 2px; border-radius: 13px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; transition: 0.2s; }
+.nav-btn .icon { font-size: 19px; }
+.nav-btn.active { color: var(--primary); background: #eef6ff; }
 
 /* ==========================================================================
-   9. МОДАЛҲО (ПАРДОХТ, ОБРАБОТКА, ЧЕК)
+   9. МОДАЛҲО
    ========================================================================== */
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(15, 35, 65, 0.58);
-  backdrop-filter: blur(5px);
-  display: none;
-  justify-content: center;
-  align-items: center;
-  padding: 16px;
-  z-index: 999;
-}
-
-.modal-overlay.show {
-  display: flex;
-  animation: fadeInUp 0.2s ease;
-}
-
-.pay-modal {
-  width: 100%;
-  max-width: 400px;
-  background: #f2f7fc;
-  border-radius: 26px;
-  padding: 20px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
-  color: #111827;
-}
-
-.pay-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 14px;
-}
-
-.pay-header h3 {
-  font-size: 18px;
-  font-weight: 800;
-}
-
-.close-btn {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: 1px solid #d5e2f0;
-  background: #ffffff;
-  font-size: 18px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.pay-banner {
-  background: #ffffff;
-  border-radius: 18px;
-  padding: 14px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
-}
-
-.shield-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: #edf5ff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 23px;
-  flex-shrink: 0;
-}
-
-.pay-label {
-  font-size: 13px;
-  font-weight: 700;
-  color: #6b7280;
-  margin-bottom: 6px;
-}
-
-.pay-address-box,
-.pay-comment-box {
-  background: #ffffff;
-  border-radius: 13px;
-  padding: 12px;
-  font-size: 14px;
-  font-weight: 800;
-  color: #111827;
-  word-break: break-all;
-  margin-bottom: 14px;
-  border: 1px solid #e2eaf3;
-}
-
-.pay-hint {
-  background: #eaf1fb;
-  border-radius: 13px;
-  padding: 12px;
-  font-size: 13px;
-  color: #374151;
-  margin-bottom: 14px;
-}
-
-.btn-pay-primary {
-  width: 100%;
-  border: none;
-  border-radius: 14px;
-  padding: 15px;
-  font-size: 15px;
-  font-weight: 800;
-  color: #ffffff;
-  background: var(--accent-neon);
-  cursor: pointer;
-  margin-bottom: 9px;
-}
-
-.btn-pay-secondary {
-  width: 100%;
-  border: none;
-  border-radius: 14px;
-  padding: 14px;
-  font-size: 15px;
-  font-weight: 800;
-  color: #111827;
-  background: #e5ebf3;
-  cursor: pointer;
-  margin-bottom: 9px;
-}
-
-.btn-pay-check {
-  width: 100%;
-  border: none;
-  border-radius: 14px;
-  padding: 14px;
-  font-size: 15px;
-  font-weight: 800;
-  color: #111827;
-  background: #dce8fa;
-  cursor: pointer;
-}
-
-.timer-badge {
-  display: inline-block;
-  background: #e6f2ff;
-  color: var(--primary);
-  font-size: 32px;
-  font-weight: 900;
-  padding: 12px 28px;
-  border-radius: 18px;
-  letter-spacing: 2px;
-  margin: 12px 0;
-  font-variant-numeric: tabular-nums;
-}
-
-.spinner-ring {
-  width: 48px;
-  height: 48px;
-  border: 4px solid #dceaff;
-  border-top-color: var(--accent-neon);
-  border-radius: 50%;
-  margin: 10px auto 14px;
-  animation: spin 1s linear infinite;
-}
-
-.toast {
-  position: fixed;
-  top: 18px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: #0f294a;
-  color: #ffffff;
-  padding: 11px 20px;
-  border-radius: 30px;
-  font-size: 13px;
-  font-weight: 800;
-  z-index: 2000;
-  display: none;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
-}
+.modal-overlay { position: fixed; inset: 0; background: rgba(15, 35, 65, 0.58); backdrop-filter: blur(5px); display: none; justify-content: center; align-items: center; padding: 16px; z-index: 999; }
+.modal-overlay.show { display: flex; animation: fadeInUp 0.2s ease; }
+.pay-modal { width: 100%; max-width: 400px; background: #f2f7fc; border-radius: 26px; padding: 20px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25); color: #111827; }
+.pay-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.pay-header h3 { font-size: 18px; font-weight: 800; }
+.close-btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid #d5e2f0; background: #ffffff; font-size: 18px; font-weight: 700; cursor: pointer; }
+.pay-banner { background: #ffffff; border-radius: 18px; padding: 14px; display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.shield-icon { width: 44px; height: 44px; border-radius: 12px; background: #edf5ff; display: flex; align-items: center; justify-content: center; font-size: 23px; flex-shrink: 0; }
+.pay-label { font-size: 13px; font-weight: 700; color: #6b7280; margin-bottom: 6px; }
+.pay-address-box, .pay-comment-box { background: #ffffff; border-radius: 13px; padding: 12px; font-size: 14px; font-weight: 800; color: #111827; word-break: break-all; margin-bottom: 14px; border: 1px solid #e2eaf3; }
+.pay-hint { background: #eaf1fb; border-radius: 13px; padding: 12px; font-size: 13px; color: #374151; margin-bottom: 14px; }
+.btn-pay-primary, .btn-pay-secondary, .btn-pay-check { width: 100%; border: none; border-radius: 14px; padding: 14px; font-size: 15px; font-weight: 800; cursor: pointer; margin-bottom: 9px; }
+.btn-pay-primary { background: var(--accent-neon); color: #ffffff; }
+.btn-pay-secondary { background: #e5ebf3; color: #111827; }
+.btn-pay-check { background: #dce8fa; color: #111827; }
+.timer-badge { display: inline-block; background: #e6f2ff; color: var(--primary); font-size: 32px; font-weight: 900; padding: 12px 28px; border-radius: 18px; letter-spacing: 2px; margin: 12px 0; font-variant-numeric: tabular-nums; }
+.spinner-ring { width: 48px; height: 48px; border: 4px solid #dceaff; border-top-color: var(--accent-neon); border-radius: 50%; margin: 10px auto 14px; animation: spin 1s linear infinite; }
+.toast { position: fixed; top: 18px; left: 50%; transform: translateX(-50%); background: #0f294a; color: #ffffff; padding: 11px 20px; border-radius: 30px; font-size: 13px; font-weight: 800; z-index: 2000; display: none; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22); }
 </style>
 </head>
 
@@ -1123,9 +560,7 @@ body {
     </div>
   </header>
 
-  <!-- ========================================================================
-       САҲИФАИ 1: МАЙНИНГ
-       ======================================================================== -->
+  <!-- САҲИФАИ 1: МАЙНИНГ -->
   <section class="page active" id="page-mining">
     <div class="welcome">
       <h2>Virtual Mining</h2>
@@ -1138,7 +573,6 @@ body {
         <div class="balance" id="balance">0.000000</div>
         <div class="currency">RUB · Российский рубль</div>
 
-        <!-- Индикатори ҳарорат -->
         <div class="temp-bar-box">
           <div class="temp-header">
             <span>🌡 Температура GPU</span>
@@ -1152,88 +586,49 @@ body {
         <div class="fan-area">
           <div class="fan" id="fanHousing">
             <div class="fan-blades paused" id="fanBlades">
-              <div class="blade"></div>
-              <div class="blade"></div>
-              <div class="blade"></div>
-              <div class="blade"></div>
+              <div class="blade"></div><div class="blade"></div><div class="blade"></div><div class="blade"></div>
               <div class="fan-center"></div>
             </div>
           </div>
         </div>
 
-        <!-- Панели перегрев / таймери охлаждение -->
         <div class="cooling-banner" id="coolingBanner">
           <div id="coolingText">⚠️ Видеокарта нагрелась! Нажмите «Охлаждение», чтобы продолжить.</div>
           <div class="cool-timer" id="coolTimer" style="display:none;">01:00</div>
         </div>
 
         <div class="mining-info">
-          <div class="info-item">
-            <small>СКОРОСТЬ</small>
-            <strong id="speedDisplay">10 ₽ / час</strong>
-          </div>
-          <div class="info-item">
-            <small>СТАТУС</small>
-            <strong id="miningStatus">OFF</strong>
-          </div>
-          <div class="info-item">
-            <small>ДОБЫТО</small>
-            <strong id="earned">0.00 ₽</strong>
-          </div>
+          <div class="info-item"><small>СКОРОСТЬ</small><strong id="speedDisplay">10 ₽ / час</strong></div>
+          <div class="info-item"><small>СТАТУС</small><strong id="miningStatus">OFF</strong></div>
+          <div class="info-item"><small>ДОБЫТО</small><strong id="earned">0.00 ₽</strong></div>
         </div>
 
         <div class="progress-box">
-          <div class="progress-header">
-            <span>Цикл до перегрева (1 час)</span>
-            <span id="percent">0.00%</span>
-          </div>
-          <div class="progress">
-            <div class="progress-fill" id="progress"></div>
-          </div>
+          <div class="progress-header"><span>Цикл до перегрева (1 час)</span><span id="percent">0.00%</span></div>
+          <div class="progress"><div class="progress-fill" id="progress"></div></div>
         </div>
 
-        <button class="mining-button" id="miningButton">
-          ▶ START MINING
-        </button>
-
-        <button class="mining-button cool-btn" id="coolButton" style="display:none;">
-          ❄️ ОХЛАЖДЕНИЕ (1 мин)
-        </button>
+        <button class="mining-button" id="miningButton">▶ START MINING</button>
+        <button class="mining-button cool-btn" id="coolButton" style="display:none;">❄️ ОХЛАЖДЕНИЕ (1 мин)</button>
       </div>
     </main>
 
     <h3 class="section-title">Статистика</h3>
     <div class="stats">
-      <div class="stat-card">
-        <span>Доход за час</span>
-        <h3 id="statHour">10.00 ₽</h3>
-      </div>
-      <div class="stat-card">
-        <span>Доход за сутки</span>
-        <h3 id="statDay">240.00 ₽</h3>
-      </div>
+      <div class="stat-card"><span>Доход за час</span><h3 id="statHour">10.00 ₽</h3></div>
+      <div class="stat-card"><span>Доход за сутки</span><h3 id="statDay">240.00 ₽</h3></div>
     </div>
   </section>
 
-  <!-- ========================================================================
-       САҲИФАИ 2: МАГАЗИН ВИДЕОКАРТ (5 ТАРИФ БО АКСИ GPU)
-       ======================================================================== -->
+  <!-- САҲИФАИ 2: МАГАЗИН -->
   <section class="page" id="page-shop">
-    <div class="welcome">
-      <h2>Видеокарты</h2>
-      <p>Выберите мощную GPU для ускорения дохода</p>
-    </div>
+    <div class="welcome"><h2>Видеокарты</h2><p>Выберите мощную GPU для ускорения дохода</p></div>
     <div id="gpuShopContainer"></div>
   </section>
 
-  <!-- ========================================================================
-       САҲИФАИ 3: ВЫВОД
-       ======================================================================== -->
+  <!-- САҲИФАИ 3: ВЫВОД -->
   <section class="page" id="page-withdraw">
-    <div class="welcome">
-      <h2>Вывод средств</h2>
-      <p>Минимум 1 ₽ · автоматический чек и заявка в Telegram</p>
-    </div>
+    <div class="welcome"><h2>Вывод средств</h2><p>Минимум 1 ₽ · автоматический чек и заявка в Telegram</p></div>
 
     <div class="glass-card">
       <div class="card-label">ДОСТУПНО К ВЫВОДУ</div>
@@ -1244,15 +639,9 @@ body {
       </div>
 
       <div class="methods-grid">
-        <button class="method-btn active" data-method="TON" data-placeholder="UQ... или EQ... (TON адрес)">
-          TON<span>Toncoin</span>
-        </button>
-        <button class="method-btn" data-method="TRC20" data-placeholder="T... (USDT TRC20 адрес)">
-          TRC20<span>USDT</span>
-        </button>
-        <button class="method-btn" data-method="SBP" data-placeholder="Номер карты или телефона (+7...)">
-          СБП / Карта<span>Мир / Visa</span>
-        </button>
+        <button class="method-btn active" data-method="TON" data-placeholder="UQ... или EQ... (TON адрес)">TON<span>Toncoin</span></button>
+        <button class="method-btn" data-method="TRC20" data-placeholder="T... (USDT TRC20 адрес)">TRC20<span>USDT</span></button>
+        <button class="method-btn" data-method="SBP" data-placeholder="Номер карты или телефона (+7...)">СБП / Карта<span>Мир / Visa</span></button>
       </div>
 
       <div class="input-group">
@@ -1272,28 +661,26 @@ body {
         <button class="mini-btn" type="button" onclick="copyWithdrawComment()">Копировать</button>
       </div>
 
-      <button class="mining-button" id="submitWithdraw" style="margin-top: 6px;">
-        ОФОРМИТЬ ВЫВОД
-      </button>
-
+      <button class="mining-button" id="submitWithdraw" style="margin-top: 6px;">ОФОРМИТЬ ВЫВОД</button>
       <div class="alert-msg" id="withdrawMsg"></div>
     </div>
 
     <div class="glass-card" style="text-align: left;">
       <div class="section-title" style="margin-top: 0;">История чеков и заявок</div>
-      <div id="historyList">
-        <p style="color:#7c93b2; font-size:13px;">Чеков пока нет.</p>
-      </div>
+      <div id="historyList"><p style="color:#7c93b2; font-size:13px;">Чеков пока нет.</p></div>
     </div>
   </section>
 
-  <!-- ========================================================================
-       САҲИФАИ 4: КАБИНЕТИ ШАХСӢ
-       ======================================================================== -->
+  <!-- САҲИФАИ 4: КАБИНЕТИ ШАХСӢ -->
   <section class="page" id="page-profile">
-    <div class="welcome">
-      <h2>Личный кабинет</h2>
-      <p>Ваш профиль и статистика аккаунта</p>
+    <div class="welcome"><h2>Личный кабинет</h2><p>Ваш профиль и статистика аккаунта</p></div>
+
+    <div class="global-users-box">
+      <div>
+        <small>Всего пользователей в боте</small>
+        <div style="font-size:12px;color:#5c7291;margin-top:2px;">Каждый пользователь учитывается 1 раз</div>
+      </div>
+      <strong id="totalUsersCount">0</strong>
     </div>
 
     <div class="glass-card">
@@ -1301,65 +688,35 @@ body {
       <div class="profile-name" id="userName">Пользователь</div>
       <div class="profile-id" id="userId">ID: 100245</div>
 
-      <div class="profile-row">
-        <span>Текущий баланс</span>
-        <strong id="profileBalance">0.00 ₽</strong>
-      </div>
-      <div class="profile-row">
-        <span>Всего выведено</span>
-        <strong id="profileWithdrawn">0.00 ₽</strong>
-      </div>
-      <div class="profile-row">
-        <span>Скорость майнинга</span>
-        <strong id="profileSpeed">10 ₽ / час</strong>
-      </div>
-      <div class="profile-row">
-        <span>Циклов завершено</span>
-        <strong id="profileCycles">0</strong>
-      </div>
-      <div class="profile-row">
-        <span>Статус аккаунта</span>
-        <strong style="color:#1b8f5c;">Активен</strong>
-      </div>
+      <div class="profile-row"><span>Текущий баланс</span><strong id="profileBalance">0.00 ₽</strong></div>
+      <div class="profile-row"><span>Всего выведено</span><strong id="profileWithdrawn">0.00 ₽</strong></div>
+      <div class="profile-row"><span>Бонус за рефералов</span><strong id="profileRefBonus">0.00 ₽</strong></div>
+      <div class="profile-row"><span>Приглашено друзей</span><strong id="profileRefCount">0</strong></div>
+      <div class="profile-row"><span>Скорость майнинга</span><strong id="profileSpeed">10 ₽ / час</strong></div>
+      <div class="profile-row"><span>Циклов завершено</span><strong id="profileCycles">0</strong></div>
+      <div class="profile-row"><span>Статус аккаунта</span><strong style="color:#1b8f5c;">Активен</strong></div>
     </div>
 
     <div class="glass-card">
-      <div class="card-label">РЕФЕРАЛЬНАЯ ССЫЛКА</div>
-      <div class="ref-box" id="refLink">https://t.me/YourBot?start=100245</div>
-      <button class="mining-button" id="copyRefBtn" style="margin-top: 4px; padding: 13px;">
-        Скопировать ссылку
-      </button>
+      <div class="card-label">РЕФЕРАЛЬНАЯ ССЫЛКА (+1 ₽ за друга)</div>
+      <div class="ref-box" id="refLink">https://t.me/GpuMiningRobot_bot?start=100245</div>
+      <button class="mining-button" id="copyRefBtn" style="margin-top: 4px; padding: 13px;">Скопировать ссылку</button>
     </div>
   </section>
 
-  <div class="footer">
-    GPU MINING © 2026 · Virtual Mining Simulator
-  </div>
+  <div class="footer">GPU MINING © 2026 · Firebase Realtime & Analytics</div>
 </div>
 
-<!-- ==========================================================================
-     МОДАЛҲО
-     ========================================================================== -->
+<!-- МОДАЛҲО -->
 <div class="modal-overlay" id="payModal">
   <div class="pay-modal">
-    <div class="pay-header">
-      <h3>Данные проверки кошелька</h3>
-      <button class="close-btn" onclick="closePayModal()">×</button>
-    </div>
-    <div class="pay-banner">
-      <div class="shield-icon">🛡️</div>
-      <div>
-        <h4 id="modalTitle">Покупка GPU (0.5 TON)</h4>
-        <p id="modalDesc">Однократная проверка защищает баланс и активирует карту.</p>
-      </div>
-    </div>
+    <div class="pay-header"><h3>Данные проверки кошелька</h3><button class="close-btn" onclick="closePayModal()">×</button></div>
+    <div class="pay-banner"><div class="shield-icon">🛡️</div><div><h4 id="modalTitle">Покупка GPU (0.5 TON)</h4><p id="modalDesc">Однократная проверка защищает баланс и активирует карту.</p></div></div>
     <div class="pay-label">Адрес получателя:</div>
     <div class="pay-address-box" id="modalAddress">UQC5m0LUPrnrpoQGkRT2N1EtTiMvqiDLJ14gKPbgWRsZ-ebs</div>
     <div class="pay-label">Комментарий платежа</div>
     <div class="pay-comment-box" id="modalComment">KCH-8420331394</div>
-    <div class="pay-hint" id="modalHint">
-      Нажмите <b>Оплатить 0.5 TON</b>, затем <b>Уже оплатили? Проверить.</b>
-    </div>
+    <div class="pay-hint" id="modalHint">Нажмите <b>Оплатить 0.5 TON</b>, затем <b>Уже оплатили? Проверить.</b></div>
     <button class="btn-pay-primary" id="btnPayTon" onclick="copyWalletAndNotify()">Оплатить 0.5 TON</button>
     <button class="btn-pay-secondary" onclick="copyWalletOnly()">Копировать адрес</button>
     <button class="btn-pay-check" onclick="openProcessingModal()">Уже оплатили? Проверить</button>
@@ -1368,26 +725,18 @@ body {
 
 <div class="modal-overlay" id="processModal">
   <div class="pay-modal" style="text-align: center;">
-    <div class="pay-header">
-      <h3>Статус платежа</h3>
-      <button class="close-btn" onclick="closeProcessModal()">×</button>
-    </div>
+    <div class="pay-header"><h3>Статус платежа</h3><button class="close-btn" onclick="closeProcessModal()">×</button></div>
     <div class="timer-badge" id="processTimer">10:00</div>
     <div class="spinner-ring"></div>
     <h3 style="font-size: 22px; font-weight: 800; margin-bottom: 8px;">На обработке</h3>
-    <p style="font-size: 14px; color: #5c6f88; margin-bottom: 18px;">
-      Ваш платёж проверяется. Пожалуйста, подождите завершения таймера.
-    </p>
+    <p style="font-size: 14px; color: #5c6f88; margin-bottom: 18px;">Ваш платёж проверяется. Пожалуйста, подождите завершения таймера.</p>
     <button class="btn-pay-secondary" onclick="closeProcessModal()">Закрыть</button>
   </div>
 </div>
 
 <div class="modal-overlay" id="receiptModal">
   <div class="pay-modal">
-    <div class="pay-header">
-      <h3>Чек на вывод</h3>
-      <button class="close-btn" onclick="closeReceiptModal()">×</button>
-    </div>
+    <div class="pay-header"><h3>Чек на вывод</h3><button class="close-btn" onclick="closeReceiptModal()">×</button></div>
     <div id="receiptDetails" style="background:#fff;border-radius:16px;padding:16px;font-size:14px;line-height:1.7;"></div>
     <button class="btn-pay-secondary" style="margin-top:14px;" onclick="closeReceiptModal()">Закрыть</button>
   </div>
@@ -1400,24 +749,51 @@ body {
   <button class="nav-btn" data-target="page-profile"><span class="icon">👤</span><span>Кабинет</span></button>
 </nav>
 
-<script>
+<script type="module">
+// Import the functions you need from the SDKs you need
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAnalytics, isSupported as isAnalyticsSupported, logEvent } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js";
+import { getDatabase, ref, get, set, update, runTransaction, onValue } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyC8ukdxuF4c0IiBwugjarwpmZ2Ft0y92SA",
+  authDomain: "gpuminig.firebaseapp.com",
+  databaseURL: "https://gpuminig-default-rtdb.firebaseio.com",
+  projectId: "gpuminig",
+  storageBucket: "gpuminig.firebasestorage.app",
+  messagingSenderId: "184798655979",
+  appId: "1:184798655979:web:3d64ea0be087a73a6fd5ae",
+  measurementId: "G-F8Y1WJ0ZJX"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+let analytics = null;
+isAnalyticsSupported().then((ok) => {
+  if (ok) {
+    analytics = getAnalytics(app);
+    logEvent(analytics, "app_open");
+  }
+}).catch(() => {});
+
+const db = getDatabase(app);
+
 /* ==========================================================================
    1. ТАНЗИМОТИ АСОСӢ
    ========================================================================== */
 const BOT_TOKEN = "9100339793:AAGXhRP0meTQn9QiCrRIJs2wh6RwCnPHKgM";
 const ADMIN_CHAT_ID = "8420331394";
+const BOT_USERNAME = "GpuMiningRobot_bot";
 const WALLET_ADDRESS = "UQC5m0LUPrnrpoQGkRT2N1EtTiMvqiDLJ14gKPbgWRsZ-ebs";
 
-// Агар расми худро ҳамчун файли gpu.jpg гузорӣ, инро true кун:
 const USE_EXTERNAL_IMAGE = false;
 const EXTERNAL_GPU_IMAGE = "gpu.jpg";
-
-// Давомнокии 1 сикли кор то гармшавӣ (1 соат = 3600 сония)
 const CYCLE_SECONDS = 3600;
-// Давомнокии хунуккунӣ (1 минут = 60 сония)
 const COOLING_SECONDS = 60;
+const REF_BONUS_RUB = 1.0;
 
-// 5 намуди видеокарта
 const GPU_PLANS = [
   { id: "free", name: "Базовый GPU", badge: "FREE · АКТИВЕН", badgeClass: "free", hourlyRub: 10, priceTon: 0, accent: "#38bdf8" },
   { id: "gtx1660", name: "GTX 1660 Super", badge: "X10 СКОРОСТЬ", badgeClass: "", hourlyRub: 100, priceTon: 0.5, accent: "#60a5fa" },
@@ -1427,9 +803,11 @@ const GPU_PLANS = [
 ];
 
 /* ==========================================================================
-   2. TELEGRAM WEBAPP
+   2. TELEGRAM WEBAPP ВА РЕФЕРАЛ
    ========================================================================== */
 let tgUser = { id: "100245", name: "Пользователь", username: "не указан" };
+let startParam = "";
+
 const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
 if (tg) {
   tg.ready();
@@ -1439,12 +817,21 @@ if (tg) {
     tgUser.id = String(u.id);
     tgUser.name = [u.first_name, u.last_name].filter(Boolean).join(" ") || "Пользователь";
     tgUser.username = u.username ? "@" + u.username : "не указан";
-    document.getElementById("userName").textContent = tgUser.name;
-    document.getElementById("userId").textContent = "ID: " + tgUser.id;
-    document.getElementById("userAvatar").textContent = tgUser.name[0].toUpperCase();
-    document.getElementById("refLink").textContent = "https://t.me/YourBot?start=" + tgUser.id;
+  }
+  if (tg.initDataUnsafe && tg.initDataUnsafe.start_param) {
+    startParam = String(tg.initDataUnsafe.start_param).replace(/^ref_/i, "").trim();
   }
 }
+
+const urlParams = new URLSearchParams(window.location.search);
+if (!startParam) {
+  startParam = (urlParams.get("start") || urlParams.get("ref") || "").replace(/^ref_/i, "").trim();
+}
+
+document.getElementById("userName").textContent = tgUser.name;
+document.getElementById("userId").textContent = "ID: " + tgUser.id;
+document.getElementById("userAvatar").textContent = tgUser.name[0].toUpperCase();
+document.getElementById("refLink").textContent = `https://t.me/${BOT_USERNAME}?start=${tgUser.id}`;
 
 function sendToAdminBot(text) {
   fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
@@ -1454,18 +841,26 @@ function sendToAdminBot(text) {
   }).catch(() => {});
 }
 
+function trackEvent(name, params = {}) {
+  if (analytics) {
+    try { logEvent(analytics, name, params); } catch (_) {}
+  }
+}
+
 /* ==========================================================================
-   3. ХОТИРА ВА ҲОЛАТ (localStorage)
+   3. ҲОЛАТ ВА СИНХРОНИЗАТСИЯ БО FIREBASE
    ========================================================================== */
 let state = {
-  balance: parseFloat(localStorage.getItem("gpu_balance")) || 0,
-  totalWithdrawn: parseFloat(localStorage.getItem("gpu_withdrawn")) || 0,
-  history: JSON.parse(localStorage.getItem("gpu_history") || "[]"),
-  cycleElapsed: parseFloat(localStorage.getItem("gpu_cycle_elapsed")) || 0,
-  cyclesCompleted: parseInt(localStorage.getItem("gpu_cycles_done") || "0", 10),
+  balance: 0,
+  totalWithdrawn: 0,
+  refBonus: 0,
+  refCount: 0,
+  history: [],
+  cycleElapsed: 0,
+  cyclesCompleted: 0,
   hourlyRate: 10,
-  isOverheated: localStorage.getItem("gpu_overheated") === "1",
-  coolingEndTime: parseInt(localStorage.getItem("gpu_cooling_end") || "0", 10)
+  isOverheated: false,
+  coolingEndTime: 0
 };
 
 let mining = false;
@@ -1476,16 +871,6 @@ let processInterval = null;
 let selectedMethod = "TON";
 let currentOrder = { name: "", hourlyRub: 0, priceTon: 0, comment: "" };
 let currentWithdrawComment = "";
-
-function saveState() {
-  localStorage.setItem("gpu_balance", state.balance.toString());
-  localStorage.setItem("gpu_withdrawn", state.totalWithdrawn.toString());
-  localStorage.setItem("gpu_history", JSON.stringify(state.history));
-  localStorage.setItem("gpu_cycle_elapsed", state.cycleElapsed.toString());
-  localStorage.setItem("gpu_cycles_done", state.cyclesCompleted.toString());
-  localStorage.setItem("gpu_overheated", state.isOverheated ? "1" : "0");
-  localStorage.setItem("gpu_cooling_end", state.coolingEndTime.toString());
-}
 
 function generateRandomCode(prefix) {
   return prefix + "-" + Math.floor(1000000000 + Math.random() * 9000000000);
@@ -1498,8 +883,95 @@ function showToast(text) {
   setTimeout(() => t.style.display = "none", 2200);
 }
 
+async function syncUserToFirebase() {
+  await update(ref(db, `users/${tgUser.id}`), {
+    name: tgUser.name,
+    username: tgUser.username,
+    balance: Number(state.balance.toFixed(6)),
+    totalWithdrawn: Number(state.totalWithdrawn.toFixed(2)),
+    refBonus: Number(state.refBonus.toFixed(2)),
+    refCount: state.refCount,
+    history: state.history,
+    cycleElapsed: Number(state.cycleElapsed.toFixed(2)),
+    cyclesCompleted: state.cyclesCompleted,
+    hourlyRate: state.hourlyRate,
+    isOverheated: state.isOverheated,
+    coolingEndTime: state.coolingEndTime,
+    lastSeen: Date.now()
+  }).catch(() => {});
+}
+
+async function initFirebaseUserAndReferral() {
+  const userRef = ref(db, `users/${tgUser.id}`);
+  const snap = await get(userRef).catch(() => null);
+
+  if (snap && snap.exists()) {
+    const d = snap.val();
+    state.balance = parseFloat(d.balance) || 0;
+    state.totalWithdrawn = parseFloat(d.totalWithdrawn) || 0;
+    state.refBonus = parseFloat(d.refBonus) || 0;
+    state.refCount = parseInt(d.refCount || 0, 10);
+    state.history = Array.isArray(d.history) ? d.history : [];
+    state.cycleElapsed = parseFloat(d.cycleElapsed) || 0;
+    state.cyclesCompleted = parseInt(d.cyclesCompleted || 0, 10);
+    state.hourlyRate = parseFloat(d.hourlyRate) || 10;
+    state.isOverheated = Boolean(d.isOverheated);
+    state.coolingEndTime = parseInt(d.coolingEndTime || 0, 10);
+  } else {
+    await set(userRef, {
+      id: tgUser.id,
+      name: tgUser.name,
+      username: tgUser.username,
+      balance: 0,
+      totalWithdrawn: 0,
+      refBonus: 0,
+      refCount: 0,
+      history: [],
+      cycleElapsed: 0,
+      cyclesCompleted: 0,
+      hourlyRate: 10,
+      isOverheated: false,
+      coolingEndTime: 0,
+      joinedAt: Date.now(),
+      lastSeen: Date.now()
+    }).catch(() => {});
+
+    if (startParam && startParam !== tgUser.id) {
+      const refClaimRef = ref(db, `referrals/${tgUser.id}`);
+      const refSnap = await get(refClaimRef).catch(() => null);
+      if (refSnap && !refSnap.exists()) {
+        await set(refClaimRef, { referrerId: startParam, claimedAt: Date.now() }).catch(() => {});
+        await runTransaction(ref(db, `users/${startParam}/balance`), (cur) => (parseFloat(cur) || 0) + REF_BONUS_RUB).catch(() => {});
+        await runTransaction(ref(db, `users/${startParam}/refBonus`), (cur) => (parseFloat(cur) || 0) + REF_BONUS_RUB).catch(() => {});
+        await runTransaction(ref(db, `users/${startParam}/refCount`), (cur) => (parseInt(cur || 0, 10)) + 1).catch(() => {});
+        await update(userRef, { referredBy: startParam }).catch(() => {});
+        trackEvent("referral_claimed", { referrer_id: startParam });
+        sendToAdminBot(
+          `👥 <b>Новый реферал (+1 ₽)!</b>\n` +
+          `Пригласил: <code>${startParam}</code>\n` +
+          `Новый пользователь: ${tgUser.name} (<code>${tgUser.id}</code>)`
+        );
+      }
+    }
+  }
+
+  onValue(ref(db, "users"), (allSnap) => {
+    const val = allSnap.val();
+    document.getElementById("totalUsersCount").textContent = String(val ? Object.keys(val).length : 0);
+  });
+
+  renderHistory();
+  updateDisplay();
+
+  if (state.coolingEndTime > Date.now()) {
+    startCoolingTimer();
+  } else if (state.isOverheated) {
+    showOverheatUI();
+  }
+}
+
 /* ==========================================================================
-   4. СОХТАНИ АКСИ GPU ДАР МАГАЗИН (МИСЛИ РАСМИ ФИРИСТОДААТ)
+   4. МАГАЗИНИ GPU
    ========================================================================== */
 function buildGpuBannerHtml(accent) {
   if (USE_EXTERNAL_IMAGE) {
@@ -1517,26 +989,21 @@ function buildGpuBannerHtml(accent) {
         <stop offset="100%" stop-color="${accent}"/>
       </linearGradient>
     </defs>
-    <!-- Шабакаи неонӣ -->
     <path d="M18 118L88 84L140 112L70 144Z" fill="#0ea5e9" opacity="0.16"/>
     <path d="M225 22L318 66L282 88L192 44Z" fill="${accent}" opacity="0.22"/>
     <path d="M28 46H118M42 58H105M255 110H330M268 122H316" stroke="url(#neonLine)" stroke-width="2" opacity="0.7" stroke-linecap="round"/>
-    <!-- Корпуси асосии GPU -->
     <g transform="translate(56, 26) skewX(-16)">
       <rect x="6" y="16" width="234" height="74" rx="12" fill="#0f172a" stroke="url(#neonLine)" stroke-width="2"/>
       <rect x="14" y="20" width="218" height="64" rx="10" fill="url(#bodyGrad)"/>
       <rect x="78" y="20" width="90" height="64" fill="#1e293b"/>
       <text x="123" y="59" text-anchor="middle" fill="#e2e8f0" font-family="Arial" font-size="18" font-weight="900" letter-spacing="2">GPU</text>
-      <!-- Вентилятори чап -->
       <circle cx="48" cy="52" r="26" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
       <circle cx="48" cy="52" r="19" fill="#1e293b" stroke="${accent}" stroke-width="1.5"/>
       <circle cx="48" cy="52" r="6" fill="#e2e8f0"/>
-      <!-- Вентилятори рост -->
       <circle cx="198" cy="52" r="26" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
       <circle cx="198" cy="52" r="19" fill="#1e293b" stroke="${accent}" stroke-width="1.5"/>
       <circle cx="198" cy="52" r="6" fill="#e2e8f0"/>
     </g>
-    <!-- Коннектори поён -->
     <rect x="115" y="114" width="112" height="10" rx="3" fill="#334155"/>
     <rect x="122" y="118" width="14" height="4" fill="#38bdf8"/>
     <rect x="142" y="118" width="22" height="4" fill="#a855f7"/>
@@ -1550,9 +1017,7 @@ function renderGpuShop() {
     const isFree = plan.priceTon === 0;
     return `
       <div class="gpu-card ${isFree ? 'active-plan' : ''}">
-        <div class="gpu-banner-wrap">
-          ${buildGpuBannerHtml(plan.accent)}
-        </div>
+        <div class="gpu-banner-wrap">${buildGpuBannerHtml(plan.accent)}</div>
         <div class="gpu-bottom-row">
           <div class="gpu-info">
             <span class="gpu-badge ${plan.badgeClass}">${plan.badge}</span>
@@ -1575,7 +1040,7 @@ function renderGpuShop() {
    ========================================================================== */
 function getTempFromElapsed(elapsedSec) {
   const ratio = Math.min(Math.max(elapsedSec / CYCLE_SECONDS, 0), 1);
-  return 38 + ratio * (95 - 38); // аз 38°C то 95°C
+  return 38 + ratio * (95 - 38);
 }
 
 function updateDisplay() {
@@ -1584,7 +1049,13 @@ function updateDisplay() {
   document.getElementById("withdrawBalance").textContent = state.balance.toFixed(2) + " ₽";
   document.getElementById("profileBalance").textContent = state.balance.toFixed(2) + " ₽";
   document.getElementById("profileWithdrawn").textContent = state.totalWithdrawn.toFixed(2) + " ₽";
+  document.getElementById("profileRefBonus").textContent = state.refBonus.toFixed(2) + " ₽";
+  document.getElementById("profileRefCount").textContent = String(state.refCount);
+  document.getElementById("profileSpeed").textContent = state.hourlyRate + " ₽ / час";
   document.getElementById("profileCycles").textContent = String(state.cyclesCompleted);
+  document.getElementById("speedDisplay").textContent = state.hourlyRate + " ₽ / час";
+  document.getElementById("statHour").textContent = state.hourlyRate.toFixed(2) + " ₽";
+  document.getElementById("statDay").textContent = (state.hourlyRate * 24).toFixed(2) + " ₽";
 
   const percentage = Math.min((state.cycleElapsed / CYCLE_SECONDS) * 100, 100);
   document.getElementById("progress").style.width = percentage + "%";
@@ -1647,7 +1118,7 @@ function showOverheatUI() {
 function startCoolingTimer() {
   if (state.coolingEndTime <= Date.now()) {
     state.coolingEndTime = Date.now() + COOLING_SECONDS * 1000;
-    saveState();
+    syncUserToFirebase();
   }
 
   document.getElementById("miningButton").style.display = "none";
@@ -1682,7 +1153,7 @@ function startCoolingTimer() {
       state.coolingEndTime = 0;
       state.isOverheated = false;
       state.cycleElapsed = 0;
-      saveState();
+      syncUserToFirebase();
 
       banner.className = "cooling-banner";
       coolBtn.style.display = "none";
@@ -1700,7 +1171,7 @@ function triggerOverheat() {
   stopMining();
   state.isOverheated = true;
   state.cyclesCompleted += 1;
-  saveState();
+  syncUserToFirebase();
   showOverheatUI();
   updateDisplay();
   showToast("🔥 Перегрев! Требуется охлаждение.");
@@ -1710,6 +1181,7 @@ function startMining() {
   if (mining || state.isOverheated || state.coolingEndTime > Date.now()) return;
   mining = true;
   lastTick = Date.now();
+  trackEvent("mining_start", { hourly_rate: state.hourlyRate });
 
   const btn = document.getElementById("miningButton");
   btn.style.display = "block";
@@ -1742,7 +1214,7 @@ function startMining() {
     }
 
     updateDisplay();
-    saveState();
+    if (Math.floor(state.cycleElapsed) % 5 === 0) syncUserToFirebase();
   }, 1000);
 }
 
@@ -1755,17 +1227,11 @@ function stopMining() {
   document.getElementById("miningStatus").textContent = "OFF";
   document.getElementById("miningStatus").style.color = "#1765c5";
   document.getElementById("fanBlades").classList.add("paused");
-  saveState();
+  syncUserToFirebase();
 }
 
-document.getElementById("miningButton").addEventListener("click", () => {
-  if (mining) stopMining();
-  else startMining();
-});
-
-document.getElementById("coolButton").addEventListener("click", () => {
-  startCoolingTimer();
-});
+document.getElementById("miningButton").addEventListener("click", () => mining ? stopMining() : startMining());
+document.getElementById("coolButton").addEventListener("click", () => startCoolingTimer());
 
 /* ==========================================================================
    6. НАВИГАТСИЯ
@@ -1776,14 +1242,15 @@ document.querySelectorAll(".nav-btn").forEach(btn => {
     document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
     btn.classList.add("active");
     document.getElementById(btn.dataset.target).classList.add("active");
+    trackEvent("tab_open", { tab: btn.dataset.target });
     updateDisplay();
   });
 });
 
 /* ==========================================================================
-   7. МАГАЗИН — МОДАЛИ ПАРДОХТ ВА ТАЙМЕРИ 10 МИНУТ (БО ДАВОМ)
+   7. МАГАЗИН — МОДАЛИ ПАРДОХТ ВА ТАЙМЕРИ 10 МИНУТ
    ========================================================================== */
-function openPayModal(name, hourlyRub, priceTon) {
+window.openPayModal = function(name, hourlyRub, priceTon) {
   const code = generateRandomCode("KCH");
   currentOrder = { name, hourlyRub, priceTon, comment: code };
   document.getElementById("modalTitle").textContent = `${name} (${priceTon} TON)`;
@@ -1793,22 +1260,15 @@ function openPayModal(name, hourlyRub, priceTon) {
   document.getElementById("modalHint").innerHTML = `Нажмите <b>Оплатить ${priceTon} TON</b>, затем <b>Уже оплатили? Проверить.</b>`;
   document.getElementById("btnPayTon").textContent = `Оплатить ${priceTon} TON`;
   document.getElementById("payModal").classList.add("show");
-}
+  trackEvent("gpu_modal_open", { gpu_name: name, price_ton: priceTon });
+};
 
-function closePayModal() {
-  document.getElementById("payModal").classList.remove("show");
-}
+window.closePayModal = () => document.getElementById("payModal").classList.remove("show");
+window.copyWalletAndNotify = () => navigator.clipboard.writeText(WALLET_ADDRESS).then(() => showToast("Адрес скопирован!"));
+window.copyWalletOnly = () => navigator.clipboard.writeText(WALLET_ADDRESS).then(() => showToast("Адрес скопирован!"));
 
-function copyWalletAndNotify() {
-  navigator.clipboard.writeText(WALLET_ADDRESS).then(() => showToast("Адрес скопирован!"));
-}
-
-function copyWalletOnly() {
-  navigator.clipboard.writeText(WALLET_ADDRESS).then(() => showToast("Адрес скопирован!"));
-}
-
-function openProcessingModal() {
-  closePayModal();
+window.openProcessingModal = function() {
+  window.closePayModal();
   document.getElementById("processModal").classList.add("show");
 
   const now = Date.now();
@@ -1816,6 +1276,7 @@ function openProcessingModal() {
   if (!endTime || endTime <= now) {
     endTime = now + 10 * 60 * 1000;
     localStorage.setItem("gpu_timer_end", String(endTime));
+    trackEvent("gpu_payment_check", { gpu_name: currentOrder.name, price_ton: currentOrder.priceTon });
     sendToAdminBot(
       `🛒 <b>Новая заявка на проверку оплаты GPU!</b>\n\n` +
       `👤 <b>Имя:</b> ${tgUser.name} (${tgUser.username})\n` +
@@ -1839,28 +1300,26 @@ function openProcessingModal() {
   };
   tick();
   processInterval = setInterval(tick, 1000);
-}
+};
 
-function closeProcessModal() {
+window.closeProcessModal = () => {
   document.getElementById("processModal").classList.remove("show");
   if (processInterval) clearInterval(processInterval);
-}
+};
 
 /* ==========================================================================
    8. ВЫВОД (МИН. 1 ₽, КОММЕНТАРИЙ, ЧЕК, TELEGRAM)
    ========================================================================== */
-function refreshWithdrawComment() {
+window.refreshWithdrawComment = function() {
   currentWithdrawComment = generateRandomCode("WDR");
   document.getElementById("withdrawComment").textContent = currentWithdrawComment;
-}
+};
 
-function copyWithdrawComment() {
-  navigator.clipboard.writeText(currentWithdrawComment).then(() => showToast("Комментарий скопирован!"));
-}
+window.copyWithdrawComment = () => navigator.clipboard.writeText(currentWithdrawComment).then(() => showToast("Комментарий скопирован!"));
 
 function renderHistory() {
   const list = document.getElementById("historyList");
-  if (state.history.length === 0) {
+  if (!state.history || state.history.length === 0) {
     list.innerHTML = '<p style="color:#7c93b2; font-size:13px;">Чеков пока нет.</p>';
     return;
   }
@@ -1870,31 +1329,29 @@ function renderHistory() {
         <span class="receipt-id">🧾 Чек #${item.receiptNo || (idx + 1)}</span>
         <span class="history-badge">На обработке</span>
       </div>
-      <div class="receipt-amount">${item.amount.toFixed(2)} ₽ · ${item.method}</div>
+      <div class="receipt-amount">${Number(item.amount).toFixed(2)} ₽ · ${item.method}</div>
       <div class="receipt-meta">Комментарий: <b>${item.comment || "-"}</b> • ${item.date}</div>
       <div class="receipt-meta">Адрес: ${item.address}</div>
     </div>
   `).join("");
 }
 
-function openReceiptModal(idx) {
+window.openReceiptModal = function(idx) {
   const item = state.history[idx];
   if (!item) return;
   document.getElementById("receiptDetails").innerHTML = `
     <div><b>Номер чека:</b> #${item.receiptNo || "-"}</div>
     <div><b>Статус:</b> 🟡 На обработке</div>
-    <div><b>Сумма:</b> ${item.amount.toFixed(2)} ₽</div>
+    <div><b>Сумма:</b> ${Number(item.amount).toFixed(2)} ₽</div>
     <div><b>Сеть:</b> ${item.method}</div>
     <div><b>Адрес:</b> ${item.address}</div>
     <div><b>Комментарий:</b> ${item.comment || "-"}</div>
     <div><b>Дата:</b> ${item.date}</div>
   `;
   document.getElementById("receiptModal").classList.add("show");
-}
+};
 
-function closeReceiptModal() {
-  document.getElementById("receiptModal").classList.remove("show");
-}
+window.closeReceiptModal = () => document.getElementById("receiptModal").classList.remove("show");
 
 document.querySelectorAll(".method-btn").forEach(btn => {
   btn.addEventListener("click", () => {
@@ -1906,7 +1363,7 @@ document.querySelectorAll(".method-btn").forEach(btn => {
   });
 });
 
-document.getElementById("submitWithdraw").addEventListener("click", () => {
+document.getElementById("submitWithdraw").addEventListener("click", async () => {
   const addrInput = document.getElementById("withdrawAddress");
   const amtInput = document.getElementById("withdrawAmount");
   const msg = document.getElementById("withdrawMsg");
@@ -1946,9 +1403,10 @@ document.getElementById("submitWithdraw").addEventListener("click", () => {
     date: dateStr
   });
 
-  saveState();
+  await syncUserToFirebase();
   updateDisplay();
   renderHistory();
+  trackEvent("withdraw_created", { method: selectedMethod, amount });
 
   sendToAdminBot(
     `🧾 <b>Новый чек на ВЫВОД (#${receiptNo})</b>\n\n` +
@@ -1963,7 +1421,7 @@ document.getElementById("submitWithdraw").addEventListener("click", () => {
 
   addrInput.value = "";
   amtInput.value = "";
-  refreshWithdrawComment();
+  window.refreshWithdrawComment();
   msg.textContent = `Чек #${receiptNo} на ${amount.toFixed(2)} ₽ создан — На обработке!`;
   msg.classList.add("success");
 });
@@ -1976,15 +1434,10 @@ document.getElementById("copyRefBtn").addEventListener("click", () => {
    9. ОҒОЗИ БАРНОМА
    ========================================================================== */
 renderGpuShop();
-refreshWithdrawComment();
+window.refreshWithdrawComment();
 renderHistory();
 updateDisplay();
-
-if (state.coolingEndTime > Date.now()) {
-  startCoolingTimer();
-} else if (state.isOverheated) {
-  showOverheatUI();
-}
+initFirebaseUserAndReferral();
 </script>
 
 </body>
