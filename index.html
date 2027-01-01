@@ -481,7 +481,7 @@ const USE_EXTERNAL_IMAGE = false;
 const EXTERNAL_GPU_IMAGE = "gpu.jpg";
 const CYCLE_SECONDS = 3600;
 const COOLING_SECONDS = 60;
-const FREE_LIMIT_SECONDS = 7 * 3600; // 7 соат лимити FREE
+const FREE_LIMIT_SECONDS = 7 * 3600;
 const REF_BONUS_RUB = 1.0;
 
 const GPU_PLANS = [
@@ -767,8 +767,42 @@ window.checkAdminPin = function() {
   window.closePinModal();
   renderAdminWithdrawals();
   document.getElementById("adminModal").classList.add("show");
+  loadAllWithdrawalsFallback();
 };
 window.closeAdminModal = () => document.getElementById("adminModal").classList.remove("show");
+
+async function loadAllWithdrawalsFallback() {
+  const wdSnap = await get(ref(db, "withdrawals")).catch(() => null);
+  const wdMap = wdSnap && wdSnap.exists() ? wdSnap.val() : {};
+
+  const usersSnap = await get(ref(db, "users")).catch(() => null);
+  const usersMap = usersSnap && usersSnap.exists() ? usersSnap.val() : {};
+
+  for (const [uid, uData] of Object.entries(usersMap)) {
+    const hist = Array.isArray(uData?.history) ? uData.history : [];
+    for (const item of hist) {
+      if (!item || !item.receiptNo) continue;
+      const key = String(item.receiptNo);
+      if (!wdMap[key]) {
+        wdMap[key] = {
+          receiptNo: item.receiptNo,
+          userId: String(uid),
+          name: uData.name || "Пользователь",
+          username: uData.username || "не указан",
+          method: item.method || "TON",
+          address: item.address || "",
+          amount: Number(item.amount || 0),
+          comment: item.comment || "-",
+          status: item.status || "На обработке",
+          date: item.date || ""
+        };
+      }
+    }
+  }
+
+  allWithdrawals = wdMap;
+  renderAdminWithdrawals();
+}
 
 function renderAdminWithdrawals() {
   const box = document.getElementById("adminWithdrawalsList");
@@ -803,7 +837,7 @@ window.adminSetWithdrawStatus = async function(receiptNo, userId, newStatus) {
   const w = allWithdrawals[String(receiptNo)];
   if (!w) return;
 
-  await update(ref(db, `withdrawals/${receiptNo}`), { status: newStatus }).catch(() => {});
+  await set(ref(db, `withdrawals/${receiptNo}`), { ...w, status: newStatus }).catch(() => {});
 
   const histRef = ref(db, `users/${userId}/history`);
   const histSnap = await get(histRef).catch(() => null);
@@ -823,6 +857,9 @@ window.adminSetWithdrawStatus = async function(receiptNo, userId, newStatus) {
   if (refundAmount > 0) {
     await runTransaction(ref(db, `users/${userId}/balance`), (cur) => Number(((parseFloat(cur) || 0) + refundAmount).toFixed(6))).catch(() => {});
   }
+
+  allWithdrawals[String(receiptNo)] = { ...w, status: newStatus };
+  renderAdminWithdrawals();
 
   if (String(userId) === String(tgUser.id)) {
     state.history = hist;
