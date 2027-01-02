@@ -45,20 +45,20 @@ body {
 
 .app { max-width: 480px; margin: 0 auto; padding: 20px 16px 24px; }
 .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-.header-right { display: flex; align-items: center; gap: 8px; }
+.header-right { display: flex; align-items: center; gap: 6px; }
 .logo { font-size: 24px; font-weight: 900; letter-spacing: -0.4px; color: var(--primary); display: flex; align-items: center; gap: 6px; }
 .logo span { color: #60aef8; }
 
-.more-btn {
+.more-btn, .support-btn {
   width: 36px; height: 36px; border-radius: 50%;
   border: 1px solid var(--border-soft); background: rgba(255,255,255,0.95);
-  color: var(--primary); font-size: 20px; font-weight: 900;
+  color: var(--primary); font-size: 18px; font-weight: 900;
   cursor: pointer; display: flex; align-items: center; justify-content: center;
   box-shadow: 0 4px 12px rgba(65, 132, 209, 0.12);
 }
 
-.status-pill { background: var(--success-bg); color: var(--success); border-radius: 30px; padding: 7px 13px; font-size: 12px; font-weight: 800; display: flex; align-items: center; gap: 6px; box-shadow: 0 4px 12px rgba(32, 163, 106, 0.12); }
-.status-pill .dot { width: 8px; height: 8px; background: #22c985; border-radius: 50%; animation: pulseDot 1.6s infinite; }
+.status-pill { background: var(--success-bg); color: var(--success); border-radius: 30px; padding: 7px 11px; font-size: 11px; font-weight: 800; display: flex; align-items: center; gap: 5px; box-shadow: 0 4px 12px rgba(32, 163, 106, 0.12); }
+.status-pill .dot { width: 7px; height: 7px; background: #22c985; border-radius: 50%; animation: pulseDot 1.6s infinite; }
 .status-pill.overheat { background: var(--danger-bg); color: var(--danger); }
 .status-pill.overheat .dot { background: var(--danger); }
 .status-pill.cooling { background: #e0f2fe; color: #0284c7; }
@@ -114,21 +114,8 @@ body {
 .cooling-banner.is-cooling { background: #e0f2fe; border-color: #bae6fd; color: #0369a1; }
 .cool-timer { display: inline-block; margin-top: 6px; font-size: 26px; font-weight: 900; letter-spacing: 1.5px; color: #0284c7; font-variant-numeric: tabular-nums; }
 
-.free-limit-note {
-  margin-top: 10px;
-  background: #fff4d6;
-  border: 1px solid #f7d683;
-  color: #8a5d00;
-  border-radius: 14px;
-  padding: 10px 12px;
-  font-size: 12px;
-  font-weight: 800;
-}
-.free-limit-note.locked {
-  background: var(--danger-bg);
-  border-color: #fecdd3;
-  color: var(--danger);
-}
+.free-limit-note { margin-top: 10px; background: #fff4d6; border: 1px solid #f7d683; color: #8a5d00; border-radius: 14px; padding: 10px 12px; font-size: 12px; font-weight: 800; }
+.free-limit-note.locked { background: var(--danger-bg); border-color: #fecdd3; color: var(--danger); }
 
 .mining-info { display: flex; justify-content: space-between; background: #f1f7ff; border-radius: 16px; padding: 14px; margin-top: 12px; }
 .info-item { text-align: center; }
@@ -199,10 +186,49 @@ body {
 .receipt-amount { font-size: 17px; font-weight: 900; color: var(--text-main); }
 .receipt-meta { font-size: 12px; font-weight: 600; color: #6f86a6; margin-top: 3px; word-break: break-all; }
 
+.admin-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.admin-tab-btn { border: 1px solid #d7e6f8; background: #eef6ff; color: #365378; border-radius: 12px; padding: 9px; font-size: 13px; font-weight: 800; cursor: pointer; }
+.admin-tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
 .admin-item { background: #ffffff; border: 1px solid #d7e6f8; border-radius: 16px; padding: 12px; margin-bottom: 10px; text-align: left; }
 .admin-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
 .btn-approve { border: none; border-radius: 12px; padding: 10px; font-size: 13px; font-weight: 800; color: #fff; background: #1b8f5c; cursor: pointer; }
 .btn-reject { border: none; border-radius: 12px; padding: 10px; font-size: 13px; font-weight: 800; color: #fff; background: #d63a3a; cursor: pointer; }
+
+/* Чат поддержки */
+.chat-messages {
+  background: #eaf3ff;
+  border: 1px solid #d2e4fa;
+  border-radius: 16px;
+  padding: 12px;
+  height: 290px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.chat-bubble {
+  max-width: 82%;
+  padding: 9px 12px;
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.4;
+  word-break: break-word;
+  text-align: left;
+}
+.chat-bubble.user { align-self: flex-end; background: var(--primary); color: #fff; border-bottom-right-radius: 4px; }
+.chat-bubble.admin { align-self: flex-start; background: #fff; color: var(--text-main); border: 1px solid #dceaff; border-bottom-left-radius: 4px; }
+.chat-time { font-size: 10px; opacity: 0.7; margin-top: 3px; text-align: right; }
+.chat-input-row { display: flex; gap: 8px; }
+.chat-input-row input {
+  flex: 1; padding: 12px; border-radius: 14px; border: 1.5px solid var(--border-soft);
+  background: #fff; font-size: 14px; font-weight: 600; outline: none;
+}
+.chat-send-btn {
+  border: none; border-radius: 14px; padding: 0 16px; background: var(--accent-neon);
+  color: #fff; font-size: 14px; font-weight: 800; cursor: pointer;
+}
 
 .global-users-box { background: linear-gradient(135deg, #e8f3ff, #f6faff); border: 1.5px solid #c5defc; border-radius: 20px; padding: 14px 16px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; text-align: left; box-shadow: var(--shadow-md); }
 .global-users-box small { display: block; font-size: 11px; font-weight: 800; color: #4f698a; text-transform: uppercase; }
@@ -252,6 +278,7 @@ body {
     <div class="logo">GPU <span>MINING</span></div>
     <div class="header-right">
       <div class="status-pill" id="headerStatusPill"><span class="dot"></span><span id="headerStatusText">ONLINE</span></div>
+      <button class="support-btn" type="button" onclick="openSupportModal()" title="Поддержка">💬</button>
       <button class="more-btn" type="button" onclick="openPinModal()" title="Меню">⋮</button>
     </div>
   </header>
@@ -382,6 +409,21 @@ body {
   <div class="footer">GPU MINING © 2026 · Firebase Offline Sync</div>
 </div>
 
+<!-- ЧАТ ПОДДЕРЖКИ (для пользователя) -->
+<div class="modal-overlay" id="supportModal">
+  <div class="pay-modal">
+    <div class="pay-header"><h3>💬 Поддержка</h3><button class="close-btn" onclick="closeSupportModal()">×</button></div>
+    <div class="chat-messages" id="supportChatMessages">
+      <div class="chat-bubble admin">Здравствуйте! Напишите ваш вопрос, и администратор ответит вам здесь.<div class="chat-time">Поддержка</div></div>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" id="supportInput" placeholder="Напишите сообщение..." onkeydown="if(event.key==='Enter') sendSupportMessage()">
+      <button class="chat-send-btn" onclick="sendSupportMessage()">➤</button>
+    </div>
+  </div>
+</div>
+
+<!-- ПИН АДМИНА (700900) -->
 <div class="modal-overlay" id="pinModal">
   <div class="pay-modal">
     <div class="pay-header"><h3>Доступ админа</h3><button class="close-btn" onclick="closePinModal()">×</button></div>
@@ -389,15 +431,36 @@ body {
       <label>Введите код доступа</label>
       <input type="password" id="adminPinInput" inputmode="numeric" placeholder="Введите код">
     </div>
-    <button class="btn-pay-primary" onclick="checkAdminPin()">Открыть чеки</button>
+    <button class="btn-pay-primary" onclick="checkAdminPin()">Войти</button>
     <div class="alert-msg" id="pinMsg"></div>
   </div>
 </div>
 
+<!-- ПАНЕЛЬ АДМИНА: ЧЕКИ И ЧАТЫ ПОДДЕРЖКИ -->
 <div class="modal-overlay" id="adminModal">
   <div class="pay-modal">
-    <div class="pay-header"><h3>Все чеки на вывод</h3><button class="close-btn" onclick="closeAdminModal()">×</button></div>
-    <div id="adminWithdrawalsList"><p style="color:#7c93b2;font-size:13px;">Загрузка...</p></div>
+    <div class="pay-header"><h3>Панель админа</h3><button class="close-btn" onclick="closeAdminModal()">×</button></div>
+    <div class="admin-tabs">
+      <button class="admin-tab-btn active" id="tabBtnWithdraws" onclick="switchAdminTab('withdraws')">🧾 Чеки</button>
+      <button class="admin-tab-btn" id="tabBtnChats" onclick="switchAdminTab('chats')">💬 Чаты</button>
+    </div>
+
+    <div id="adminWithdrawsPane">
+      <div id="adminWithdrawalsList"><p style="color:#7c93b2;font-size:13px;">Загрузка...</p></div>
+    </div>
+
+    <div id="adminChatsPane" style="display:none;">
+      <div id="adminChatsList"><p style="color:#7c93b2;font-size:13px;">Обращений пока нет.</p></div>
+      <div id="adminActiveChatBox" style="display:none;">
+        <button class="mini-btn" style="margin-bottom:8px;" onclick="backToAdminChatList()">← Назад к списку</button>
+        <div id="adminChatTitle" style="font-size:13px;font-weight:800;margin-bottom:6px;color:var(--primary);"></div>
+        <div class="chat-messages" id="adminChatMessages" style="height:240px;"></div>
+        <div class="chat-input-row">
+          <input type="text" id="adminReplyInput" placeholder="Ответ пользователю..." onkeydown="if(event.key==='Enter') sendAdminReply()">
+          <button class="chat-send-btn" onclick="sendAdminReply()">➤</button>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -445,7 +508,7 @@ body {
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAnalytics, isSupported as isAnalyticsSupported, logEvent } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js";
-import { getDatabase, ref, get, set, update, runTransaction, onValue } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+import { getDatabase, ref, get, set, push, update, runTransaction, onValue } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyC8ukdxuF4c0IiBwugjarwpmZ2Ft0y92SA",
@@ -527,6 +590,10 @@ function trackEvent(name, params = {}) {
   if (analytics) { try { logEvent(analytics, name, params); } catch (_) {} }
 }
 
+function escapeHtml(str) {
+  return String(str || "").replace(/[&<>"']/g, s => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[s]));
+}
+
 let state = {
   balance: 0,
   totalWithdrawn: 0,
@@ -546,12 +613,13 @@ let state = {
 };
 
 let allWithdrawals = {};
+let allSupportChats = {};
+let activeAdminChatUserId = null;
 let mining = false;
 let lastTick = 0;
 let miningTimer = null;
 let coolingInterval = null;
 let processInterval = null;
-let selectedMethod = "TON";
 let currentOrder = { name: "", hourlyRub: 0, priceTon: 0, comment: "" };
 let currentWithdrawComment = "";
 
@@ -709,8 +777,20 @@ async function initFirebaseUserAndReferral() {
 
   onValue(ref(db, "withdrawals"), (wdSnap) => {
     allWithdrawals = wdSnap.val() || {};
+    if (document.getElementById("adminModal").classList.contains("show")) renderAdminWithdrawals();
+  });
+
+  // Гӯш кардани чати поддержки барои корбар
+  onValue(ref(db, `support_chats/${tgUser.id}/messages`), (msgSnap) => {
+    renderSupportMessages(msgSnap.val() || {});
+  });
+
+  // Гӯш кардани ҳамаи чатҳои поддержки барои админ
+  onValue(ref(db, "support_chats"), (chatsSnap) => {
+    allSupportChats = chatsSnap.val() || {};
     if (document.getElementById("adminModal").classList.contains("show")) {
-      renderAdminWithdrawals();
+      renderAdminChatsList();
+      if (activeAdminChatUserId) renderAdminActiveChat();
     }
   });
 
@@ -724,26 +804,65 @@ async function initFirebaseUserAndReferral() {
   else if (state.miningActive) startMining();
 }
 
-window.openShopTab = function() {
-  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.target === "page-shop"));
-  document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === "page-shop"));
-  renderGpuShop();
+/* ---------------- ПОДДЕРЖКА (ЧАТ С АДМИНОМ) ---------------- */
+window.openSupportModal = function() {
+  document.getElementById("supportModal").classList.add("show");
+  setTimeout(() => {
+    const box = document.getElementById("supportChatMessages");
+    box.scrollTop = box.scrollHeight;
+  }, 50);
 };
+window.closeSupportModal = () => document.getElementById("supportModal").classList.remove("show");
 
-function showFreeExhaustedUI() {
-  mining = false;
-  if (miningTimer) clearInterval(miningTimer);
-  document.getElementById("miningStatus").textContent = "LOCKED";
-  document.getElementById("miningStatus").style.color = "#d63a3a";
-  document.getElementById("miningButton").style.display = "none";
-  document.getElementById("coolButton").style.display = "none";
-  document.getElementById("goShopButton").style.display = "block";
-  document.getElementById("coolingBanner").className = "cooling-banner show";
-  document.getElementById("coolingText").textContent = "🔒 Лимит FREE (7 часов) полностью исчерпан! Купите видеокарту в магазине, чтобы продолжить майнинг.";
-  document.getElementById("coolTimer").style.display = "none";
-  document.getElementById("fanBlades").classList.add("paused");
-  document.getElementById("fanBlades").classList.remove("fast");
+function renderSupportMessages(messagesObj) {
+  const box = document.getElementById("supportChatMessages");
+  const msgs = Object.values(messagesObj || {}).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+  if (!msgs.length) {
+    box.innerHTML = `<div class="chat-bubble admin">Здравствуйте! Напишите ваш вопрос, и администратор ответит вам здесь.<div class="chat-time">Поддержка</div></div>`;
+    return;
+  }
+  box.innerHTML = msgs.map(m => `
+    <div class="chat-bubble ${m.from === 'user' ? 'user' : 'admin'}">
+      ${escapeHtml(m.text)}
+      <div class="chat-time">${m.from === 'user' ? 'Вы' : 'Админ'} · ${escapeHtml(m.time || '')}</div>
+    </div>
+  `).join("");
+  box.scrollTop = box.scrollHeight;
 }
+
+window.sendSupportMessage = async function() {
+  const input = document.getElementById("supportInput");
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = "";
+
+  const now = Date.now();
+  const timeStr = new Date(now).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+
+  await update(ref(db, `support_chats/${tgUser.id}`), {
+    userId: String(tgUser.id),
+    name: tgUser.name,
+    username: tgUser.username,
+    lastText: text,
+    lastTime: now,
+    unreadForAdmin: true
+  }).catch(() => {});
+
+  await push(ref(db, `support_chats/${tgUser.id}/messages`), {
+    from: "user",
+    text,
+    ts: now,
+    time: timeStr
+  }).catch(() => {});
+
+  sendToAdminBot(
+    `💬 <b>Новое сообщение в Поддержку!</b>\n\n` +
+    `👤 <b>От:</b> ${tgUser.name} (${tgUser.username})\n` +
+    `🆔 <b>ID:</b> <code>${tgUser.id}</code>\n` +
+    `✉️ <b>Текст:</b> ${escapeHtml(text)}\n\n` +
+    `<i>Ответить можно в Mini App: ⋮ → 700900 → Чаты</i>`
+  );
+};
 
 /* ---------------- МЕНЮИ ⋮ ВА ПАНЕЛИ АДМИН (700900) ---------------- */
 window.openPinModal = function() {
@@ -764,11 +883,96 @@ window.checkAdminPin = function() {
     return;
   }
   window.closePinModal();
-  renderAdminWithdrawals();
   document.getElementById("adminModal").classList.add("show");
+  window.switchAdminTab("withdraws");
   loadAllWithdrawalsFallback();
+  renderAdminChatsList();
 };
 window.closeAdminModal = () => document.getElementById("adminModal").classList.remove("show");
+
+window.switchAdminTab = function(tab) {
+  const isWithdraw = tab === "withdraws";
+  document.getElementById("tabBtnWithdraws").classList.toggle("active", isWithdraw);
+  document.getElementById("tabBtnChats").classList.toggle("active", !isWithdraw);
+  document.getElementById("adminWithdrawsPane").style.display = isWithdraw ? "block" : "none";
+  document.getElementById("adminChatsPane").style.display = isWithdraw ? "none" : "block";
+  if (!isWithdraw) renderAdminChatsList();
+};
+
+function renderAdminChatsList() {
+  const listEl = document.getElementById("adminChatsList");
+  const chats = Object.values(allSupportChats || {}).sort((a, b) => (b.lastTime || 0) - (a.lastTime || 0));
+  if (!chats.length) {
+    listEl.innerHTML = '<p style="color:#7c93b2;font-size:13px;">Обращений пока нет.</p>';
+    return;
+  }
+  listEl.innerHTML = chats.map(c => `
+    <div class="admin-item" style="cursor:pointer;" onclick="openAdminChat('${c.userId}')">
+      <div class="receipt-top">
+        <span class="receipt-id">👤 ${escapeHtml(c.name || 'Пользователь')} (${escapeHtml(c.username || '')})</span>
+        ${c.unreadForAdmin ? '<span class="history-badge">Новое</span>' : ''}
+      </div>
+      <div class="receipt-meta">ID: <b>${c.userId}</b></div>
+      <div style="font-size:13px;margin-top:4px;color:#0f294a;">${escapeHtml(c.lastText || '')}</div>
+    </div>
+  `).join("");
+}
+
+window.openAdminChat = async function(uid) {
+  activeAdminChatUserId = String(uid);
+  document.getElementById("adminChatsList").style.display = "none";
+  document.getElementById("adminActiveChatBox").style.display = "block";
+  await update(ref(db, `support_chats/${uid}`), { unreadForAdmin: false }).catch(() => {});
+  renderAdminActiveChat();
+};
+
+window.backToAdminChatList = function() {
+  activeAdminChatUserId = null;
+  document.getElementById("adminActiveChatBox").style.display = "none";
+  document.getElementById("adminChatsList").style.display = "block";
+  renderAdminChatsList();
+};
+
+function renderAdminActiveChat() {
+  const chat = allSupportChats[activeAdminChatUserId];
+  if (!chat) return;
+  document.getElementById("adminChatTitle").textContent = `${chat.name || 'Пользователь'} (ID: ${chat.userId})`;
+  const box = document.getElementById("adminChatMessages");
+  const msgs = Object.values(chat.messages || {}).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+  box.innerHTML = msgs.map(m => `
+    <div class="chat-bubble ${m.from === 'admin' ? 'user' : 'admin'}">
+      ${escapeHtml(m.text)}
+      <div class="chat-time">${m.from === 'admin' ? 'Вы (Админ)' : 'Пользователь'} · ${escapeHtml(m.time || '')}</div>
+    </div>
+  `).join("");
+  box.scrollTop = box.scrollHeight;
+}
+
+window.sendAdminReply = async function() {
+  if (!activeAdminChatUserId) return;
+  const input = document.getElementById("adminReplyInput");
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = "";
+
+  const now = Date.now();
+  const timeStr = new Date(now).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+
+  await update(ref(db, `support_chats/${activeAdminChatUserId}`), {
+    lastText: "Админ: " + text,
+    lastTime: now,
+    unreadForAdmin: false
+  }).catch(() => {});
+
+  await push(ref(db, `support_chats/${activeAdminChatUserId}/messages`), {
+    from: "admin",
+    text,
+    ts: now,
+    time: timeStr
+  }).catch(() => {});
+
+  showToast("✅ Ответ отправлен!");
+};
 
 async function loadAllWithdrawalsFallback() {
   const wdSnap = await get(ref(db, "withdrawals")).catch(() => null);
@@ -866,6 +1070,27 @@ window.adminSetWithdrawStatus = async function(receiptNo, userId, newStatus) {
   }
   showToast(newStatus === "Подтверждено" ? `✅ Чек #${receiptNo} подтверждён` : `❌ Чек #${receiptNo} отклонён`);
 };
+
+window.openShopTab = function() {
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.target === "page-shop"));
+  document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === "page-shop"));
+  renderGpuShop();
+};
+
+function showFreeExhaustedUI() {
+  mining = false;
+  if (miningTimer) clearInterval(miningTimer);
+  document.getElementById("miningStatus").textContent = "LOCKED";
+  document.getElementById("miningStatus").style.color = "#d63a3a";
+  document.getElementById("miningButton").style.display = "none";
+  document.getElementById("coolButton").style.display = "none";
+  document.getElementById("goShopButton").style.display = "block";
+  document.getElementById("coolingBanner").className = "cooling-banner show";
+  document.getElementById("coolingText").textContent = "🔒 Лимит FREE (7 часов) полностью исчерпан! Купите видеокарту в магазине, чтобы продолжить майнинг.";
+  document.getElementById("coolTimer").style.display = "none";
+  document.getElementById("fanBlades").classList.add("paused");
+  document.getElementById("fanBlades").classList.remove("fast");
+}
 
 function buildGpuBannerHtml(accent) {
   if (USE_EXTERNAL_IMAGE) return `<img src="${EXTERNAL_GPU_IMAGE}" alt="GPU">`;
@@ -1199,16 +1424,6 @@ window.openReceiptModal = function(idx) {
   document.getElementById("receiptModal").classList.add("show");
 };
 window.closeReceiptModal = () => document.getElementById("receiptModal").classList.remove("show");
-
-document.querySelectorAll(".method-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".method-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    selectedMethod = "TON";
-    document.getElementById("addressLabel").textContent = "Адрес кошелька (TON)";
-    document.getElementById("withdrawAddress").placeholder = btn.dataset.placeholder;
-  });
-});
 
 document.getElementById("submitWithdraw").addEventListener("click", async () => {
   const addrInput = document.getElementById("withdrawAddress");
