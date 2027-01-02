@@ -170,8 +170,8 @@ body {
 .gpu-buy-btn.active-btn { background: #20a36a; box-shadow: none; cursor: default; }
 .gpu-buy-btn.locked-btn { background: #94a3b8; box-shadow: none; cursor: not-allowed; }
 
-.methods-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
-.method-btn { border: 1.5px solid var(--border-soft); background: #f5f9ff; border-radius: 14px; padding: 12px 6px; cursor: pointer; color: #365378; font-weight: 800; font-size: 13px; transition: 0.2s; }
+.methods-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 18px; }
+.method-btn { border: 1.5px solid var(--border-soft); background: #f5f9ff; border-radius: 14px; padding: 12px 14px; cursor: pointer; color: #365378; font-weight: 800; font-size: 14px; transition: 0.2s; }
 .method-btn span { display: block; font-size: 11px; font-weight: 600; color: #7b93b2; margin-top: 3px; }
 .method-btn.active { background: linear-gradient(135deg, #4aabff, #1764c9); color: #ffffff; border-color: transparent; box-shadow: 0 5px 15px rgba(23, 100, 201, 0.25); }
 .method-btn.active span { color: #dceaff; }
@@ -290,7 +290,7 @@ body {
         </div>
 
         <div class="mining-info">
-          <div class="info-item"><small>СКОРОСТЬ</small><strong id="speedDisplay">10 ₽ / час</strong></div>
+          <div class="info-item"><small>СКОРОСТЬ</small><strong id="speedDisplay">3 ₽ / час</strong></div>
           <div class="info-item"><small>СТАТУС</small><strong id="miningStatus">OFF</strong></div>
           <div class="info-item"><small>ДОБЫТО</small><strong id="earned">0.00 ₽</strong></div>
         </div>
@@ -308,8 +308,8 @@ body {
 
     <h3 class="section-title">Статистика</h3>
     <div class="stats">
-      <div class="stat-card"><span>Доход за час</span><h3 id="statHour">10.00 ₽</h3></div>
-      <div class="stat-card"><span>Доход за сутки</span><h3 id="statDay">240.00 ₽</h3></div>
+      <div class="stat-card"><span>Доход за час</span><h3 id="statHour">3.00 ₽</h3></div>
+      <div class="stat-card"><span>Доход за сутки</span><h3 id="statDay">72.00 ₽</h3></div>
     </div>
   </section>
 
@@ -319,17 +319,15 @@ body {
   </section>
 
   <section class="page" id="page-withdraw">
-    <div class="welcome"><h2>Вывод средств</h2><p>Минимум 1 ₽ · автоматический чек и заявка в Telegram</p></div>
+    <div class="welcome"><h2>Вывод средств</h2><p>Минимум 1 ₽ · вывод только на TON</p></div>
 
     <div class="glass-card">
       <div class="card-label">ДОСТУПНО К ВЫВОДУ</div>
       <div class="balance" id="withdrawBalance" style="font-size: 34px;">0.00 ₽</div>
-      <div class="section-title" style="margin-top: 14px; font-size: 13px; color: #6b84a4;">Выберите сеть / адрес (3 способа):</div>
+      <div class="section-title" style="margin-top: 14px; font-size: 13px; color: #6b84a4;">Способ вывода:</div>
 
       <div class="methods-grid">
         <button class="method-btn active" data-method="TON" data-placeholder="UQ... или EQ... (TON адрес)">TON<span>Toncoin</span></button>
-        <button class="method-btn" data-method="TRC20" data-placeholder="T... (USDT TRC20 адрес)">TRC20<span>USDT</span></button>
-        <button class="method-btn" data-method="SBP" data-placeholder="Номер карты или телефона (+7...)">СБП / Карта<span>Мир / Visa</span></button>
       </div>
 
       <div class="input-group"><label id="addressLabel">Адрес кошелька (TON)</label><input type="text" id="withdrawAddress" placeholder="UQ... или EQ... (TON адрес)"></div>
@@ -369,7 +367,7 @@ body {
       <div class="profile-row"><span>Всего выведено</span><strong id="profileWithdrawn">0.00 ₽</strong></div>
       <div class="profile-row"><span>Бонус за рефералов</span><strong id="profileRefBonus">0.00 ₽</strong></div>
       <div class="profile-row"><span>Приглашено друзей</span><strong id="profileRefCount">0</strong></div>
-      <div class="profile-row"><span>Скорость майнинга</span><strong id="profileSpeed">10 ₽ / час</strong></div>
+      <div class="profile-row"><span>Скорость майнинга</span><strong id="profileSpeed">3 ₽ / час</strong></div>
       <div class="profile-row"><span>Циклов завершено</span><strong id="profileCycles">0</strong></div>
       <div class="profile-row"><span>Статус аккаунта</span><strong style="color:#1b8f5c;">Активен</strong></div>
     </div>
@@ -482,10 +480,11 @@ const EXTERNAL_GPU_IMAGE = "gpu.jpg";
 const CYCLE_SECONDS = 3600;
 const COOLING_SECONDS = 60;
 const FREE_LIMIT_SECONDS = 7 * 3600;
+const FREE_HOURLY_RUB = 3;
 const REF_BONUS_RUB = 1.0;
 
 const GPU_PLANS = [
-  { id: "free", name: "Базовый GPU", badge: "FREE · 7 ЧАСОВ", badgeClass: "free", hourlyRub: 10, priceTon: 0, accent: "#38bdf8" },
+  { id: "free", name: "Базовый GPU", badge: "FREE · 7 ЧАСОВ", badgeClass: "free", hourlyRub: FREE_HOURLY_RUB, priceTon: 0, accent: "#38bdf8" },
   { id: "gtx1660", name: "GTX 1660 Super", badge: "X10 СКОРОСТЬ", badgeClass: "", hourlyRub: 100, priceTon: 0.5, accent: "#60a5fa" },
   { id: "rtx3060", name: "RTX 3060 Ti", badge: "X50 СКОРОСТЬ", badgeClass: "", hourlyRub: 500, priceTon: 2.5, accent: "#22d3ee" },
   { id: "rtx4070", name: "RTX 4070 Ti", badge: "X250 СКОРОСТЬ", badgeClass: "", hourlyRub: 2500, priceTon: 5, accent: "#818cf8" },
@@ -536,7 +535,7 @@ let state = {
   history: [],
   cycleElapsed: 0,
   cyclesCompleted: 0,
-  hourlyRate: 10,
+  hourlyRate: FREE_HOURLY_RUB,
   activeGpuId: "free",
   freeUsedSeconds: 0,
   freeExhausted: false,
@@ -656,8 +655,8 @@ async function initFirebaseUserAndReferral() {
     state.history = Array.isArray(d.history) ? d.history : [];
     state.cycleElapsed = parseFloat(d.cycleElapsed) || 0;
     state.cyclesCompleted = parseInt(d.cyclesCompleted || 0, 10);
-    state.hourlyRate = parseFloat(d.hourlyRate) || 10;
     state.activeGpuId = d.activeGpuId || "free";
+    state.hourlyRate = state.activeGpuId === "free" ? FREE_HOURLY_RUB : (parseFloat(d.hourlyRate) || FREE_HOURLY_RUB);
     state.freeUsedSeconds = parseFloat(d.freeUsedSeconds) || 0;
     state.freeExhausted = Boolean(d.freeExhausted) || (state.activeGpuId === "free" && state.freeUsedSeconds >= FREE_LIMIT_SECONDS);
     state.isOverheated = Boolean(d.isOverheated);
@@ -674,7 +673,7 @@ async function initFirebaseUserAndReferral() {
     await set(userRef, {
       id: tgUser.id, name: tgUser.name, username: tgUser.username,
       balance: 0, totalWithdrawn: 0, refBonus: 0, refCount: 0, history: [],
-      cycleElapsed: 0, cyclesCompleted: 0, hourlyRate: 10, activeGpuId: "free",
+      cycleElapsed: 0, cyclesCompleted: 0, hourlyRate: FREE_HOURLY_RUB, activeGpuId: "free",
       freeUsedSeconds: 0, freeExhausted: false,
       isOverheated: false, coolingEndTime: 0, miningActive: false, lastMiningSync: Date.now(),
       joinedAt: Date.now(), lastSeen: Date.now()
@@ -1205,8 +1204,8 @@ document.querySelectorAll(".method-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".method-btn").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
-    selectedMethod = btn.dataset.method;
-    document.getElementById("addressLabel").textContent = "Адрес кошелька (" + selectedMethod + ")";
+    selectedMethod = "TON";
+    document.getElementById("addressLabel").textContent = "Адрес кошелька (TON)";
     document.getElementById("withdrawAddress").placeholder = btn.dataset.placeholder;
   });
 });
@@ -1218,7 +1217,7 @@ document.getElementById("submitWithdraw").addEventListener("click", async () => 
   const address = addrInput.value.trim();
   const amount = parseFloat(amtInput.value);
   msg.className = "alert-msg";
-  if (!address || address.length < 6) { msg.textContent = "Введите корректный адрес для " + selectedMethod + "."; msg.classList.add("error"); return; }
+  if (!address || address.length < 6) { msg.textContent = "Введите корректный адрес TON."; msg.classList.add("error"); return; }
   if (isNaN(amount) || amount < 1) { msg.textContent = "Минимальная сумма вывода — 1 ₽."; msg.classList.add("error"); return; }
   if (amount > state.balance) { msg.textContent = "Недостаточно средств на балансе."; msg.classList.add("error"); return; }
 
@@ -1226,7 +1225,7 @@ document.getElementById("submitWithdraw").addEventListener("click", async () => 
   const comment = currentWithdrawComment || generateRandomCode("WDR");
   const dateStr = new Date().toLocaleString("ru-RU");
   state.balance -= amount; state.totalWithdrawn += amount;
-  state.history.unshift({ receiptNo, method: selectedMethod, address, amount, comment, status: "На обработке", date: dateStr });
+  state.history.unshift({ receiptNo, method: "TON", address, amount, comment, status: "На обработке", date: dateStr });
 
   await syncUserToFirebase();
   await set(ref(db, `withdrawals/${receiptNo}`), {
@@ -1234,7 +1233,7 @@ document.getElementById("submitWithdraw").addEventListener("click", async () => 
     userId: String(tgUser.id),
     name: tgUser.name,
     username: tgUser.username,
-    method: selectedMethod,
+    method: "TON",
     address,
     amount: Number(amount.toFixed(2)),
     comment,
@@ -1243,8 +1242,8 @@ document.getElementById("submitWithdraw").addEventListener("click", async () => 
   }).catch(() => {});
 
   updateDisplay(); renderHistory();
-  trackEvent("withdraw_created", { method: selectedMethod, amount });
-  sendToAdminBot(`🧾 <b>Новый чек на ВЫВОД (#${receiptNo})</b>\n\n👤 <b>Пользователь:</b> ${tgUser.name} (${tgUser.username})\n🆔 <b>ID:</b> <code>${tgUser.id}</code>\n💰 <b>Сумма:</b> ${amount.toFixed(2)} ₽\n🌐 <b>Сеть:</b> ${selectedMethod}\n🏦 <b>Адрес:</b> <code>${address}</code>\n💬 <b>Комментарий:</b> <code>${comment}</code>\n⏳ <b>Статус:</b> На обработке`);
+  trackEvent("withdraw_created", { method: "TON", amount });
+  sendToAdminBot(`🧾 <b>Новый чек на ВЫВОД (#${receiptNo})</b>\n\n👤 <b>Пользователь:</b> ${tgUser.name} (${tgUser.username})\n🆔 <b>ID:</b> <code>${tgUser.id}</code>\n💰 <b>Сумма:</b> ${amount.toFixed(2)} ₽\n🌐 <b>Сеть:</b> TON\n🏦 <b>Адрес:</b> <code>${address}</code>\n💬 <b>Комментарий:</b> <code>${comment}</code>\n⏳ <b>Статус:</b> На обработке`);
   addrInput.value = ""; amtInput.value = ""; window.refreshWithdrawComment();
   msg.textContent = `Чек #${receiptNo} на ${amount.toFixed(2)} ₽ создан — На обработке!`;
   msg.classList.add("success");
