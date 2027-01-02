@@ -195,7 +195,6 @@ body {
 .btn-approve { border: none; border-radius: 12px; padding: 10px; font-size: 13px; font-weight: 800; color: #fff; background: #1b8f5c; cursor: pointer; }
 .btn-reject { border: none; border-radius: 12px; padding: 10px; font-size: 13px; font-weight: 800; color: #fff; background: #d63a3a; cursor: pointer; }
 
-/* Чат поддержки */
 .chat-messages {
   background: #eaf3ff;
   border: 1px solid #d2e4fa;
@@ -286,7 +285,7 @@ body {
   <section class="page active" id="page-mining">
     <div class="welcome">
       <h2>Virtual Mining</h2>
-      <p>FREE лимит: 7 часов · затем покупка GPU в магазине</p>
+      <p>FREE лимит: 4 часа · затем покупка GPU в магазине</p>
     </div>
 
     <main class="mining-card">
@@ -295,7 +294,7 @@ body {
         <div class="balance" id="balance">0.000000</div>
         <div class="currency">RUB · Российский рубль</div>
 
-        <div class="free-limit-note" id="freeLimitNote">🎁 FREE лимит: осталось 07:00:00</div>
+        <div class="free-limit-note" id="freeLimitNote">🎁 FREE лимит: осталось 04:00:00</div>
 
         <div class="temp-bar-box">
           <div class="temp-header"><span>🌡 Температура GPU</span><span class="temp-value" id="tempValue">38°C</span></div>
@@ -341,7 +340,7 @@ body {
   </section>
 
   <section class="page" id="page-shop">
-    <div class="welcome"><h2>Видеокарты</h2><p>После 7 часов FREE выберите карту для продолжения</p></div>
+    <div class="welcome"><h2>Видеокарты</h2><p>После 4 часов FREE выберите карту для продолжения</p></div>
     <div id="gpuShopContainer"></div>
   </section>
 
@@ -409,7 +408,6 @@ body {
   <div class="footer">GPU MINING © 2026 · Firebase Offline Sync</div>
 </div>
 
-<!-- ЧАТ ПОДДЕРЖКИ (для пользователя) -->
 <div class="modal-overlay" id="supportModal">
   <div class="pay-modal">
     <div class="pay-header"><h3>💬 Поддержка</h3><button class="close-btn" onclick="closeSupportModal()">×</button></div>
@@ -423,7 +421,6 @@ body {
   </div>
 </div>
 
-<!-- ПИН АДМИНА (700900) -->
 <div class="modal-overlay" id="pinModal">
   <div class="pay-modal">
     <div class="pay-header"><h3>Доступ админа</h3><button class="close-btn" onclick="closePinModal()">×</button></div>
@@ -436,7 +433,6 @@ body {
   </div>
 </div>
 
-<!-- ПАНЕЛЬ АДМИНА: ЧЕКИ И ЧАТЫ ПОДДЕРЖКИ -->
 <div class="modal-overlay" id="adminModal">
   <div class="pay-modal">
     <div class="pay-header"><h3>Панель админа</h3><button class="close-btn" onclick="closeAdminModal()">×</button></div>
@@ -542,12 +538,12 @@ const USE_EXTERNAL_IMAGE = false;
 const EXTERNAL_GPU_IMAGE = "gpu.jpg";
 const CYCLE_SECONDS = 3600;
 const COOLING_SECONDS = 60;
-const FREE_LIMIT_SECONDS = 7 * 3600;
+const FREE_LIMIT_SECONDS = 4 * 3600;
 const FREE_HOURLY_RUB = 3;
 const REF_BONUS_RUB = 1.0;
 
 const GPU_PLANS = [
-  { id: "free", name: "Базовый GPU", badge: "FREE · 7 ЧАСОВ", badgeClass: "free", hourlyRub: FREE_HOURLY_RUB, priceTon: 0, accent: "#38bdf8" },
+  { id: "free", name: "Базовый GPU", badge: "FREE · 4 ЧАСА", badgeClass: "free", hourlyRub: FREE_HOURLY_RUB, priceTon: 0, accent: "#38bdf8" },
   { id: "gtx1660", name: "GTX 1660 Super", badge: "X10 СКОРОСТЬ", badgeClass: "", hourlyRub: 100, priceTon: 0.5, accent: "#60a5fa" },
   { id: "rtx3060", name: "RTX 3060 Ti", badge: "X50 СКОРОСТЬ", badgeClass: "", hourlyRub: 500, priceTon: 2.5, accent: "#22d3ee" },
   { id: "rtx4070", name: "RTX 4070 Ti", badge: "X250 СКОРОСТЬ", badgeClass: "", hourlyRub: 2500, priceTon: 5, accent: "#818cf8" },
@@ -780,12 +776,10 @@ async function initFirebaseUserAndReferral() {
     if (document.getElementById("adminModal").classList.contains("show")) renderAdminWithdrawals();
   });
 
-  // Гӯш кардани чати поддержки барои корбар
   onValue(ref(db, `support_chats/${tgUser.id}/messages`), (msgSnap) => {
     renderSupportMessages(msgSnap.val() || {});
   });
 
-  // Гӯш кардани ҳамаи чатҳои поддержки барои админ
   onValue(ref(db, "support_chats"), (chatsSnap) => {
     allSupportChats = chatsSnap.val() || {};
     if (document.getElementById("adminModal").classList.contains("show")) {
@@ -804,7 +798,6 @@ async function initFirebaseUserAndReferral() {
   else if (state.miningActive) startMining();
 }
 
-/* ---------------- ПОДДЕРЖКА (ЧАТ С АДМИНОМ) ---------------- */
 window.openSupportModal = function() {
   document.getElementById("supportModal").classList.add("show");
   setTimeout(() => {
@@ -864,7 +857,6 @@ window.sendSupportMessage = async function() {
   );
 };
 
-/* ---------------- МЕНЮИ ⋮ ВА ПАНЕЛИ АДМИН (700900) ---------------- */
 window.openPinModal = function() {
   document.getElementById("adminPinInput").value = "";
   const msg = document.getElementById("pinMsg");
@@ -1086,7 +1078,7 @@ function showFreeExhaustedUI() {
   document.getElementById("coolButton").style.display = "none";
   document.getElementById("goShopButton").style.display = "block";
   document.getElementById("coolingBanner").className = "cooling-banner show";
-  document.getElementById("coolingText").textContent = "🔒 Лимит FREE (7 часов) полностью исчерпан! Купите видеокарту в магазине, чтобы продолжить майнинг.";
+  document.getElementById("coolingText").textContent = "🔒 Лимит FREE (4 часа) полностью исчерпан! Купите видеокарту в магазине, чтобы продолжить майнинг.";
   document.getElementById("coolTimer").style.display = "none";
   document.getElementById("fanBlades").classList.add("paused");
   document.getElementById("fanBlades").classList.remove("fast");
@@ -1110,7 +1102,7 @@ function renderGpuShop() {
     if (isFree) {
       if (freeLocked) {
         cardCls = "locked-plan";
-        badgeText = "ЛИМИТ 7Ч ИСЧЕРПАН";
+        badgeText = "ЛИМИТ 4Ч ИСЧЕРПАН";
         badgeCls = "locked";
         btnHtml = `<button class="gpu-buy-btn locked-btn" disabled>Закрыт</button>`;
       } else if (state.activeGpuId === "free") {
@@ -1145,14 +1137,14 @@ function updateDisplay() {
     const left = Math.max(0, FREE_LIMIT_SECONDS - state.freeUsedSeconds);
     if (isFreePlanLocked()) {
       noteEl.className = "free-limit-note locked";
-      noteEl.textContent = "🔒 FREE лимит 7 часов исчерпан — купите видеокарту в магазине";
+      noteEl.textContent = "🔒 FREE лимит 4 часа исчерпан — купите видеокарту в магазине";
     } else {
       noteEl.className = "free-limit-note";
       noteEl.textContent = `🎁 FREE лимит: осталось ${formatHMS(left)}`;
     }
   } else {
     noteEl.className = "free-limit-note";
-    noteEl.textContent = "⚡ Активен платный GPU — без лимита 7 часов";
+    noteEl.textContent = "⚡ Активен платный GPU — без лимита 4 часа";
   }
 
   const percentage = Math.min((state.cycleElapsed / CYCLE_SECONDS) * 100, 100);
@@ -1306,7 +1298,7 @@ function startMining() {
       renderGpuShop();
       updateDisplay();
       showFreeExhaustedUI();
-      showToast("🔒 Лимит FREE 7 часов завершён!");
+      showToast("🔒 Лимит FREE 4 часа завершён!");
       return;
     }
 
